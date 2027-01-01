@@ -126,13 +126,17 @@ def number(value, most):
 
 
 def read_bindings(paths):
-    """Returns the number of the binding for each podcast ID from files with `{"<ID>": {"binding": <number>}}`."""
+    """Returns the number of the binding for each podcast ID from files with `{"<ID>": {"binding": <number>}}`.
+
+    Raises CatalogError where a number is none of BINDINGS.
+    """
     bindings = {}
     for path in paths:
-        for key, result in json.loads(path.read_text(encoding='utf-8')).items():
-            if result['binding'] not in BINDINGS:
-                raise ValueError(f'{path}: {key} has no valid binding')
-            bindings[key] = result['binding']
+        found = {key: result['binding'] for key, result in json.loads(path.read_text(encoding='utf-8')).items()}
+        wrong = sum(number not in BINDINGS for number in found.values())
+        if wrong:
+            raise CatalogError(f'{path.name} has {wrong} podcasts without a valid binding')
+        bindings |= found
     return bindings
 
 
@@ -154,17 +158,12 @@ def front_places(front):
     return {(language, entry['id']): place for language, entries in front.items() for place, entry in enumerate(entries, 1)}
 
 
-def tell_marks(places, unsuggested, front):
-    """Warns about each podcast of the front list that has no place, and tells how many of the other list were found.
-
-    `places` has the language and the place of every podcast that got one, `unsuggested` is the number or None without a list.
-    """
+def tell_absent(places, front):
+    """Warns about each podcast of the front list that has no place. `places` has the language and the place of all that got one."""
     for language, entries in front.items():
         for place, entry in enumerate(entries, 1):
             if (language, place) not in places:
                 print(f"Warning: {language} lacks {entry['title']}, which front.json names")
-    if unsuggested is not None:
-        print(f'{unsuggested} podcasts are marked as not suggested')
 
 
 def podcasts(database, bindings, front=None, unsuggested=frozenset()):
@@ -233,14 +232,16 @@ def check(index, catalogs, previous, examples, minimums):
 def build(database, folder, bindings, previous=None, examples=None, minimums=None, front=None, unsuggested=frozenset()):
     """Writes the catalogs and their index into an empty folder and returns the index.
 
-    Raises CatalogError before anything is written where `check` finds something wrong.
+    Raises CatalogError before anything is written where `check` finds something wrong or no podcast of `unsuggested` is there.
     """
-    catalogs, places, marked = {}, set(), 0
+    catalogs, places, is_marked = {}, set(), False
     for language, fields in podcasts(database, bindings, front, unsuggested):
         catalogs.setdefault(language, []).append('\t'.join(map(str, fields)))
         *_, place, is_unsuggested = fields
         places.add((language, place))
-        marked += is_unsuggested == 1
+        is_marked |= is_unsuggested == 1
+    if unsuggested and not is_marked:
+        raise CatalogError('None of the podcasts that are not suggested is there')
     now = latest_update(database)
     order = sorted(catalogs, key=lambda language: (-len(catalogs[language]), language))
     index = {'format': FORMAT, 'date': datetime.fromtimestamp(now or 0, timezone.utc).date().isoformat(),
@@ -249,7 +250,7 @@ def build(database, folder, bindings, previous=None, examples=None, minimums=Non
     index['addresses'] = [{'digits': digits, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
                           for digits, data in addresses.items()]
     check(index, catalogs, previous, examples or {}, minimums or {})
-    tell_marks(places, marked if unsuggested else None, front or {})
+    tell_absent(places, front or {})
     for entry in index['catalogs']:
         lines = '\n'.join(catalogs.pop(entry['language'])) + '\n'
         data = lines.encode()
@@ -291,10 +292,9 @@ def main():
     finally:
         database.close()
     for entry in index['catalogs']:
-        print(f"{entry['language']:4} {entry['count']:8} podcasts {entry['size']:10} bytes")
-    print(f"{count(index['addresses'])} public addresses {sum(e['size'] for e in index['addresses'])} bytes")
-    print(f"{len(index['catalogs'])} catalogs, {sum(e['count'] for e in index['catalogs'])} podcasts, "
-          f"{sum(e['size'] for e in index['catalogs'])} bytes")
+        print(f"{entry['language']:4} {entry['count']:8} podcasts")
+    print(f"{count(index['addresses'])} public addresses")
+    print(f"{len(index['catalogs'])} catalogs, {sum(entry['count'] for entry in index['catalogs'])} podcasts")
 
 
 if __name__ == '__main__':

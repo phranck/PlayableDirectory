@@ -242,13 +242,20 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual([p['front'] for p in podcasts['de']], ['2', '', ''])
         self.assertEqual({p['front'] for p in podcasts['en']}, {''})
 
-    def test_what_is_not_suggested_is_marked_and_only_counted(self):
-        """The list is private, so the output has nothing but the number."""
+    def test_what_is_not_suggested_is_marked_in_silence(self):
+        """The list is private. Even the number of its podcasts that were found would tell which of them ended this week."""
         derived = podcast_id('', 'https://feeds.example.com/bergfunk/')
         with contextlib.redirect_stdout(io.StringIO()) as output:
             podcasts = self.build(unsuggested={derived, 'secret-id'})
         self.assertEqual([p['title'] for p in podcasts['de'] if p['unsuggested'] == '1'], ['Bergfunk'])
-        self.assertEqual(output.getvalue(), '1 podcasts are marked as not suggested\n')
+        self.assertEqual(output.getvalue(), '')
+
+    def test_a_list_that_marks_nothing_replaces_nothing(self):
+        """Then it is the wrong one, and the app would suggest what it must not."""
+        with self.assertRaises(CatalogError) as caught:
+            self.build(unsuggested={'secret-id'})
+        self.assertEqual(str(caught.exception), 'None of the podcasts that are not suggested is there')
+        self.assertEqual(list(self.folder.iterdir()), [])
 
     def test_the_list_of_what_is_not_suggested(self):
         """One ID in each line, however the lines end."""
@@ -284,8 +291,10 @@ class DirectoryTests(unittest.TestCase):
         self.assertEqual(build_directory.read_bindings([path]), {'a': 42})
         for number in (0, 17, 43):
             path.write_text(f'{{"a": {{"binding": {number}, "subjects": []}}}}')
-            with self.subTest(number=number), self.assertRaises(ValueError):
+            with self.subTest(number=number), self.assertRaises(CatalogError) as caught:
                 build_directory.read_bindings([path])
+            # An ID in a log that hides secrets would show whether it is on the private list.
+            self.assertEqual(str(caught.exception), 'bindings.json has 1 podcasts without a valid binding')
 
     def test_the_command(self):
         """It reads a file without changing it and refuses a folder with something in it."""
@@ -307,8 +316,9 @@ class DirectoryTests(unittest.TestCase):
                 build_directory.main()
             with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 build_directory.main()
-        self.assertIn('3 catalogs, 6 podcasts', output.getvalue())
-        self.assertIn('1 podcasts are marked as not suggested', output.getvalue())
+        # The size of a catalog is enough to find the private list by trying, so only numbers are told that do not depend on it.
+        self.assertEqual(output.getvalue().splitlines(), ['de          3 podcasts', 'en          2 podcasts', 'ja          1 podcasts',
+                                                          '9 public addresses', '3 catalogs, 6 podcasts'])
         text = lzma.decompress((folder / 'de.tsv.xz').read_bytes()).decode()
         self.assertEqual([line.split('\t')[-2:] for line in text.splitlines()], [['1', ''], ['', '1'], ['', '']])
         self.assertEqual(source.read_bytes(), before)

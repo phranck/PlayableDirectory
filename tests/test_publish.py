@@ -189,6 +189,49 @@ class PublishTests(unittest.TestCase):
         with self.assertRaisesRegex(PublishError, 'belongs to _stranger'):
             publish.current(self.cloud, '_me')
 
+    def test_no_message_has_a_checksum(self):
+        """With the checksum of a catalog everybody can find the private list by trying. CloudKit repeats it in its answers."""
+        checksum = hashlib.sha256(b'first').hexdigest()
+        self.cloud.refused = f'{checksum}-0'
+        with self.assertRaises(PublishError) as refused:
+            self.publish(b'first')
+        self.cloud.refused = None
+        self.cloud.stored[f'{checksum}-0'] = ('_stranger', b'firs')
+        with self.assertRaises(PublishError) as foreign:
+            self.publish(b'first')
+        self.publish(b'second')
+        reply = urllib.error.HTTPError('https://cloud.example', 400, '', {}, io.BytesIO(b'x' * 470 + checksum.encode()))
+        with unittest.mock.patch('urllib.request.urlopen', side_effect=reply), self.assertRaises(PublishError) as answered:
+            publish.answer(lambda: 'request')
+        for message in (str(refused.exception), str(foreign.exception), self.output, str(answered.exception)):
+            with self.subTest(message=message):
+                self.assertTrue(message)
+                self.assertNotIn(checksum[:6], message)
+
+    def fetch(self):
+        """Reads back what is published and returns the files by name."""
+        with tempfile.TemporaryDirectory() as folder:
+            publish.fetch(self.cloud, pathlib.Path(folder))
+            return {path.name: path.read_bytes() for path in pathlib.Path(folder).iterdir()}
+
+    def test_what_is_published_comes_back_unchanged(self):
+        """Production gets exactly the files that were tried in Development."""
+        with self.assertRaisesRegex(PublishError, 'Nothing is published'):
+            self.fetch()
+        self.publish(b'abcdefghij')
+        self.assertEqual(self.fetch(), {'de.tsv.xz': b'abcdefghij', 'addresses-0.bin': b'12', 'index.json': self.content})
+
+    def test_a_missing_or_changed_part_does_not_come_back(self):
+        """Half a directory must never get into Production."""
+        self.publish(b'abcdefghij')
+        name = hashlib.sha256(b'abcdefghij').hexdigest() + '-1'
+        for stored in (('_me', b'eXgh'), None):
+            self.cloud.stored[name] = stored
+            if not stored:
+                del self.cloud.stored[name]
+            with self.subTest(stored=stored), self.assertRaisesRegex(PublishError, 'de.tsv.xz is not the file'):
+                self.fetch()
+
     def test_a_file_that_differs_from_the_index_is_not_uploaded(self):
         """Nothing at all is changed."""
         with tempfile.TemporaryDirectory() as folder:

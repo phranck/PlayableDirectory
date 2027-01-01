@@ -7,6 +7,8 @@ device still loads. The index comes after all parts. Only then the parts leave t
 and only where the index before was in use for a day. Publishing the same again removes nothing.
 
 CLOUDKIT_KEY_ID and CLOUDKIT_KEY have the server-to-server key of the environment.
+
+Messages end up in logs that everybody can read, so none has a checksum. build_directory.py explains what it would give away.
 """
 import argparse
 import base64
@@ -15,6 +17,7 @@ import http.client
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -40,10 +43,25 @@ GRACE = 24 * 3600
 WAITS = (2, 10, 30, 60)
 #: Answers after which the same request can succeed later.
 PASSING = (429, 500, 502, 503, 504)
+#: How much of an answer a message repeats.
+REPLY_LIMIT = 500
+#: How much of an answer is read for that. A checksum that is cut off here is far behind what the message repeats.
+REPLY_READ = 10_000
+#: A checksum in a message, also as the beginning of the name of a part.
+CHECKSUM = re.compile('[0-9a-f]{64}')
 
 
 class PublishError(Exception):
-    """The directory could not be published. What devices load is still complete."""
+    """The directory could not be published or read. What devices load is still complete."""
+
+    def __init__(self, message):
+        """Takes the message and leaves out every checksum in it."""
+        super().__init__(without_checksums(message))
+
+
+def without_checksums(text):
+    """Returns the text with a word in the place of every checksum."""
+    return CHECKSUM.sub('<checksum>', text)
 
 
 def answer(request, waits=WAITS):
@@ -56,7 +74,8 @@ def answer(request, waits=WAITS):
             with urllib.request.urlopen(request(), timeout=120) as response:
                 return response.read()
         except urllib.error.HTTPError as error:
-            problem, is_passing = f'{error.code} {error.read(500).decode("utf-8", "replace")}', error.code in PASSING
+            reply = without_checksums(error.read(REPLY_READ).decode('utf-8', 'replace'))[:REPLY_LIMIT]
+            problem, is_passing = f'{error.code} {reply}', error.code in PASSING
         except (OSError, http.client.HTTPException) as error:
             problem, is_passing = str(error) or type(error).__name__, True
         if not is_passing or wait is None:
@@ -204,9 +223,15 @@ def missing(cloud, user, sizes):
     found = cloud.records(sorted(sizes))
     foreign = [name for name, record in found.items() if creator(record) != user]
     if foreign:
-        raise PublishError(f'{len(foreign)} parts belong to somebody else, such as {foreign[0]}')
+        raise PublishError(f'{len(foreign)} parts belong to somebody else')
     return {name for name, size in sizes.items()
             if name not in found or found[name].get('fields', {}).get(FIELD, {}).get('value', {}).get('size') != size}
+
+
+def verify(data, name, size, checksum):
+    """Raises PublishError where a file is not the one in the index."""
+    if len(data) != size or hashlib.sha256(data).hexdigest() != checksum:
+        raise PublishError(f'{name} is not the file that the index describes')
 
 
 def publish(cloud, folder):
@@ -214,9 +239,7 @@ def publish(cloud, folder):
     content = (folder / 'index.json').read_bytes()
     index = json.loads(content)
     for name, size, checksum in files(index):
-        data = (folder / name).read_bytes()
-        if len(data) != size or hashlib.sha256(data).hexdigest() != checksum:
-            raise PublishError(f'{name} is not the file that the index describes')
+        verify((folder / name).read_bytes(), name, size, checksum)
     user = cloud.user()
     before, written = current(cloud, user)
 
@@ -230,7 +253,7 @@ def publish(cloud, folder):
                     cloud.save(part, file.read(end - start))
     if absent and missing(cloud, user, sizes):
         raise PublishError('Not all parts have arrived')
-    print(f'{len(absent)} of {len(sizes)} parts uploaded')
+    print('All parts are there')
 
     if before == content:
         print('This index is in use already, so nothing is removed')
@@ -244,23 +267,41 @@ def publish(cloud, folder):
     needed = {INDEX} | names(index) | names(json.loads(before) if before else {})
     records = list(cloud.all_records())
     # Only who made a record can remove it.
-    strangers = [record['recordName'] for record in records if creator(record) != user]
+    strangers = sum(creator(record) != user for record in records)
     if strangers:
-        print(f'Warning: {len(strangers)} records are not from this key, such as {strangers[0]}')
+        print(f'Warning: {strangers} records are not from this key')
     old = [record['recordName'] for record in records if creator(record) == user and record['recordName'] not in needed]
     cloud.modify([{'operationType': 'forceDelete', 'record': {'recordName': name}} for name in old])
-    print(f'{len(old)} old parts removed')
+    print('The new index is in use, and the old parts are removed')
+
+
+def fetch(cloud, folder):
+    """Writes the directory in use into an empty folder, every file exactly as it was published.
+
+    Raises PublishError where none is in use or a file is not whole.
+    """
+    content, _ = current(cloud, cloud.user())
+    if not content:
+        raise PublishError('Nothing is published yet')
+    index = json.loads(content)
+    found = cloud.records(sorted(names(index)))
+    for name, size, checksum in files(index):
+        data = b''.join(cloud.content(found[part]) for part, _, _ in parts(size, checksum) if part in found)
+        verify(data, name, size, checksum)
+        (folder / name).write_bytes(data)
+    # The index comes last, so a folder with one is complete.
+    (folder / 'index.json').write_bytes(content)
 
 
 def main():
-    """Publishes a folder, or fetches the index in use."""
+    """Publishes a folder, or fetches the directory or the index in use."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('environment', choices=('development', 'production'))
-    parser.add_argument('folder', type=pathlib.Path, nargs='?', help='result of build_directory.py')
-    parser.add_argument('--previous', type=pathlib.Path, help='writes the index in use to this file instead, where there is one')
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument('folder', type=pathlib.Path, nargs='?', help='result of build_directory.py, which is published')
+    action.add_argument('--previous', type=pathlib.Path, help='writes the index in use to this file, where there is one')
+    action.add_argument('--fetch', type=pathlib.Path, help='writes all files in use into this new folder')
     options = parser.parse_args()
-    if bool(options.folder) == bool(options.previous):
-        parser.error('either a folder or --previous is needed')
     key_id, key = os.environ.get('CLOUDKIT_KEY_ID'), os.environ.get('CLOUDKIT_KEY')
     if not key_id or not key:
         parser.error('CLOUDKIT_KEY_ID and CLOUDKIT_KEY are needed')
@@ -268,6 +309,9 @@ def main():
     try:
         if options.folder:
             publish(cloud, options.folder)
+        elif options.fetch:
+            options.fetch.mkdir()
+            fetch(cloud, options.fetch)
         elif index := current(cloud, cloud.user())[0]:
             options.previous.write_bytes(index)
         else:
