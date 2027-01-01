@@ -2,11 +2,13 @@
 import base64
 import contextlib
 import hashlib
+import http.client
 import io
 import json
 import pathlib
 import re
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -150,7 +152,7 @@ class PublishTests(unittest.TestCase):
     def test_a_refusal_names_the_role_that_may_be_missing(self):
         """CloudKit only says that access is denied."""
         self.cloud.refused = hashlib.sha256(b'first').hexdigest() + '-0'
-        with self.assertRaisesRegex(PublishError, 'ACCESS_DENIED.*_me.*DirectoryPublisher'):
+        with self.assertRaisesRegex(PublishError, '^ACCESS_DENIED[.] Check the DirectoryPublisher role$'):
             self.publish(b'first')
 
     def test_what_is_there_is_not_uploaded_again(self):
@@ -180,13 +182,13 @@ class PublishTests(unittest.TestCase):
         """They are never taken for ours, and never removed, which only their creator can."""
         self.cloud.stored['other'] = ('_stranger', b'x')
         self.publish(b'first')
-        self.assertIn('1 records are not from this key', self.output)
+        self.assertIn('Some records are not from this key', self.output)
         self.assertIn('other', self.cloud.stored)
         self.cloud.stored[hashlib.sha256(b'next').hexdigest() + '-0'] = ('_stranger', b'next')
         with self.assertRaisesRegex(PublishError, 'somebody else'):
             self.publish(b'next')
         self.cloud.stored['index'] = ('_stranger', b'{}')
-        with self.assertRaisesRegex(PublishError, 'belongs to _stranger'):
+        with self.assertRaisesRegex(PublishError, '^The index belongs to somebody else$'):
             publish.current(self.cloud, '_me')
 
     def test_no_message_has_a_checksum(self):
@@ -207,6 +209,139 @@ class PublishTests(unittest.TestCase):
             with self.subTest(message=message):
                 self.assertTrue(message)
                 self.assertNotIn(checksum[:6], message)
+
+    def test_record_errors_keep_names_reasons_and_unknown_codes_private(self):
+        """Both lookup and modification may return private details in any field."""
+        # The same failed response can arrive for either request.
+        failed = {'records': [{'recordName': 'private', 'reason': 'private', 'serverErrorCode': 'private'}]}
+        with unittest.mock.patch.object(self.cloud, 'ask', return_value=failed):
+            for operation in (self.cloud.records, self.cloud.modify):
+                with self.subTest(operation=operation), self.assertRaises(PublishError) as caught:
+                    operation(['private'])
+                self.assertEqual(str(caught.exception), 'CloudKit record request failed')
+
+    def command(self, *arguments, **environment):
+        """Run the publisher with invented credentials and storage. Return the public log and exit message."""
+        # The entire environment is synthetic, including any workflow variables under test.
+        settings = {'CLOUDKIT_KEY': 'fake', 'CLOUDKIT_KEY_ID': 'fake', **environment}
+        with (unittest.mock.patch.object(publish.os, 'environ', settings),
+              unittest.mock.patch.object(sys, 'argv', ['publish.py', *map(str, arguments)]),
+              unittest.mock.patch.object(publish, 'Cloud', return_value=self.cloud),
+              contextlib.redirect_stdout(io.StringIO()) as output,
+              contextlib.redirect_stderr(output)):
+            try:
+                publish.main()
+            except SystemExit as error:
+                return output.getvalue(), str(error)
+            except Exception:
+                self.fail('An exception escaped the command and would print a traceback')
+            return output.getvalue(), None
+
+    def test_unexpected_error_does_not_escape_the_command(self):
+        """Malformed server replies may expose private text in a traceback."""
+        with unittest.mock.patch.object(self.cloud, 'user', side_effect=ValueError('private')):
+            self.assertEqual(self.command('development', '--previous', 'unused'), ('', 'Directory operation failed'))
+
+    def test_only_a_verified_index_allows_cleanup(self):
+        """An acknowledged upload can be missing. The last working directory and its parts must stay."""
+        self.publish(b'first')
+        self.wait(hours=25)
+        self.cloud.stored['old'] = ('_me', b'old')
+        self.cloud.lost = 'index'
+        with self.assertRaisesRegex(PublishError, 'previous index is still in use'):
+            self.publish(b'second')
+        self.assertIn('old', self.cloud.stored)
+
+    def test_no_cleanup_when_index_cannot_be_confirmed(self):
+        """A missing readback must not lead to claims about what devices now use."""
+        with unittest.mock.patch.object(self.cloud, 'content', side_effect=ValueError('private')):
+            with self.assertRaisesRegex(PublishError, 'active index is unknown'):
+                self.publish(b'first')
+
+    def test_lost_confirmation_after_commit(self):
+        """A timeout after the write does not prove that the write failed."""
+        # Fail after the fake server saves the index, before it sends its reply.
+        modify = self.cloud.records_modify
+
+        def lose_reply(body):
+            """Apply the submitted records and drop the reply only for the index."""
+            result = modify(body)
+            if 'index' in self.cloud.stored:
+                raise TimeoutError('private')
+            return result
+
+        with unittest.mock.patch.object(self.cloud, 'records_modify', lose_reply):
+            self.publish(b'first')
+        self.assertIn('new index is in use', self.output)
+        self.assertNotIn('private', self.output)
+
+    def test_cleanup_failure_reports_the_active_index(self):
+        """Failure to remove an unused part must not announce a rollback."""
+        self.cloud.stored['old'] = ('_me', b'old')
+        self.cloud.refused = 'old'
+        try:
+            self.publish(b'first')
+        except PublishError:
+            self.fail('Cleanup failed after the new index was saved')
+        self.assertIn('new index is in use', self.output)
+        self.assertIn('cleanup failed', self.output)
+        self.assertEqual(self.cloud.stored['index'], ('_me', self.content))
+
+    def test_production_requires_the_exact_development_run_and_attempt(self):
+        """Another build of the same export, even on a rerun, needs its own review."""
+        with tempfile.TemporaryDirectory() as temporary:
+            # Use two fake databases so a refused promotion has observable consequences.
+            development, production = self.cloud, FakeCloud()
+            folder = pathlib.Path(temporary)
+            summary = folder / 'output'
+            index = folder / 'index.json'
+            # The public counts and date stay identical across all attempts.
+            data = b'abcd'
+            (folder / 'de.tsv.xz').write_bytes(data)
+            index.write_text(json.dumps({'date': '2026-01-01', 'catalogs': [
+                {'language': 'de', 'size': len(data), 'count': 1, 'sha256': hashlib.sha256(data).hexdigest()}]}))
+            for run, attempt in (('11', '1'), ('12', '1'), ('12', '2')):
+                self.assertIsNone(self.command('development', folder, GITHUB_RUN_ID=run, GITHUB_RUN_ATTEMPT=attempt,
+                                               GITHUB_OUTPUT=str(summary))[1])
+                self.assertTrue(summary.exists(), 'No public summary prepared')
+                self.assertEqual(json.loads(summary.read_text().splitlines()[-1].removeprefix('summary=')),
+                                 {'publication': f'{run}-{attempt}', 'database': '2026-01-01',
+                                  'podcasts': 1, 'languages': {'de': 1}})
+            # Promote only the files fetched from the active Development index.
+            fetched = folder / 'fetched'
+            self.assertIsNone(self.command('development', '--fetch', fetched)[1])
+            self.cloud = production
+            with unittest.mock.patch('urllib.request.urlopen', production.open):
+                for date, wanted in (('2026-01-01', '11-1'), ('2026-01-01', '12-1'), ('2026-01-02', '12-2'),
+                                     ('2026-01-01', '')):
+                    with self.subTest(date=date, wanted=wanted):
+                        self.assertIsNotNone(self.command('production', fetched, EXPECTED_DATABASE=date,
+                                                          EXPECTED_PUBLICATION=wanted)[1])
+                        self.assertEqual(production.stored, {})
+                self.assertIsNone(self.command('production', fetched, EXPECTED_DATABASE='2026-01-01',
+                                               EXPECTED_PUBLICATION='12-2')[1])
+            self.assertEqual(development.stored, production.stored)
+
+    def test_legacy_index_is_readable_but_cannot_be_promoted(self):
+        """A date alone identifies no individual publication."""
+        self.publish(b'first')
+        with tempfile.TemporaryDirectory() as temporary:
+            # Preserve the old bytes for readers while refusing an unreviewable release.
+            folder = pathlib.Path(temporary)
+            publish.fetch(self.cloud, folder)
+            self.assertEqual((folder / 'index.json').read_bytes(), self.content)
+            self.assertIsNotNone(self.command('production', folder, EXPECTED_DATABASE='2026-01-01',
+                                              EXPECTED_PUBLICATION='12-2')[1])
+
+    def test_summary_failure_happens_before_upload(self):
+        """If the runner cannot save the summary, the new index must not become active."""
+        with tempfile.TemporaryDirectory() as temporary:
+            # A directory in place of the workflow output file makes writing fail.
+            folder = pathlib.Path(temporary)
+            (folder / 'index.json').write_text('{"date":"2026-01-01","catalogs":[]}')
+            self.assertIsNotNone(self.command('development', folder, GITHUB_RUN_ID='11', GITHUB_RUN_ATTEMPT='1',
+                                              GITHUB_OUTPUT=temporary)[1])
+            self.assertEqual(self.cloud.stored, {})
 
     def fetch(self):
         """Reads back what is published and returns the files by name."""
@@ -229,7 +364,7 @@ class PublishTests(unittest.TestCase):
             self.cloud.stored[name] = stored
             if not stored:
                 del self.cloud.stored[name]
-            with self.subTest(stored=stored), self.assertRaisesRegex(PublishError, 'de.tsv.xz is not the file'):
+            with self.subTest(stored=stored), self.assertRaisesRegex(PublishError, '^A file differs from the index$'):
                 self.fetch()
 
     def test_a_file_that_differs_from_the_index_is_not_uploaded(self):
@@ -238,7 +373,7 @@ class PublishTests(unittest.TestCase):
             folder = pathlib.Path(folder)
             (folder / 'de.tsv.xz').write_bytes(b'other')
             (folder / 'index.json').write_text(json.dumps({'catalogs': [{'language': 'de', 'size': 5, 'sha256': '0'}]}))
-            with self.assertRaisesRegex(PublishError, 'de.tsv.xz is not the file'):
+            with self.assertRaisesRegex(PublishError, '^A file differs from the index$'):
                 publish.publish(self.cloud, folder)
         self.assertEqual(self.cloud.stored, {})
 
@@ -286,7 +421,8 @@ class RequestTests(unittest.TestCase):
         """A refusal is final."""
         def error(code):
             return urllib.error.HTTPError('https://cloud.example', code, '', {}, io.BytesIO(b'why'))
-        for answers, expected in (([error(503), OSError('gone'), io.BytesIO(b'yes')], b'yes'), ([error(503) for _ in range(3)], '503 why'), ([error(403)], '403 why')):
+        for answers, expected in (([error(503), OSError('gone'), io.BytesIO(b'yes')], b'yes'),
+                                  ([error(503) for _ in range(3)], 'HTTP 503$'), ([error(403)], 'HTTP 403$')):
             with unittest.mock.patch('urllib.request.urlopen', side_effect=answers) as urlopen, unittest.mock.patch('time.sleep'):
                 if isinstance(expected, bytes):
                     self.assertEqual(publish.answer(lambda: 'request', waits=(1, 1)), expected)
@@ -294,6 +430,20 @@ class RequestTests(unittest.TestCase):
                     with self.assertRaisesRegex(PublishError, expected):
                         publish.answer(lambda: 'request', waits=(1, 1))
                 self.assertEqual(urlopen.call_count, len(answers))
+
+    def test_only_safe_transport_errors_reach_the_log(self):
+        """Neither an HTTP response nor a short read may reveal catalog data."""
+        # Invented failures include private text, an upload URL and a byte count.
+        failures = (
+            (urllib.error.HTTPError('https://cloud.example', 400, 'private', {}, io.BytesIO(b'private')), 'CloudKit HTTP 400'),
+            (OSError('private'), 'CloudKit connection failed'),
+            (http.client.IncompleteRead(b'private', 23), 'CloudKit connection failed'),
+        )
+        for failure, message in failures:
+            with self.subTest(message=message), unittest.mock.patch('urllib.request.urlopen', side_effect=failure):
+                with self.assertRaises(PublishError) as caught:
+                    publish.answer(lambda: 'request', waits=())
+                self.assertEqual(str(caught.exception), message)
 
     def test_only_addresses_of_the_web_are_opened(self):
         """`urlopen` would also read a file of this computer."""

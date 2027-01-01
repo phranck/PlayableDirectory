@@ -18,9 +18,9 @@ This repository builds the podcast directory of the app Playable. Once a week it
 
 - **`<language>.tsv.xz`** has every active podcast of a language, the most popular first. A podcast is active if it has at least three episodes and one of them is from the last twelve months. `FIELDS` in [`build_directory.py`](build_directory.py) names the fields of a line.
 - **`addresses-<digits>.bin`** lists shortened hashes of all public feed addresses. The app uses them to tell that an address is no secret before somebody shares it. [`public_addresses.py`](public_addresses.py) explains the rules.
-- **`index.json`** names all files with their sizes and checksums.
+- **`index.json`** names all files with their sizes and checksums. The published index also identifies the Development run and attempt in `publication`.
 
-The files are published in the public CloudKit database of Playable. [`directory.json`](directory.json) has the date of the newest directory and the number of podcasts in each language. It appears with the first run.
+The files are published in the public CloudKit database of Playable. [`directory.json`](directory.json) records the verified Development publication, its database date and the number of podcasts in each language. It appears with the first successful run.
 
 ## What it is built from
 
@@ -58,9 +58,11 @@ python3 -m unittest
 | [Trial](.github/workflows/trial.yml) | By hand | Builds the directory and publishes nothing |
 | [Checks](.github/workflows/checks.yml) | With every pull request | Runs the tests and checks the workflows |
 
-The directory before stays in use whenever a run fails. If the number of podcasts really has changed by more than 10 %, start **Directory** by hand with `accept-changes`.
+If the number of podcasts really has changed by more than 10 %, start **Directory** by hand with `accept-changes`.
 
-**Production** asks for the date `database` in `directory.json`. It stops if Development has another directory by then.
+The publisher prepares the public counts and checks all parts before switching the index. It reads the index back even if CloudKit loses the reply. If it cannot confirm the active index, it stops without deleting any parts. A cleanup warning or a failure to commit `directory.json` leaves the verified publication active. If the summary is missing or stale, run **Directory** again and review the new publication.
+
+After testing Development, enter both `database` and `publication` from the reviewed `directory.json` in **Production**. The publication combines the GitHub run ID and attempt. A rebuild of the same export gets a new identifier. Production checks both values before writing and keeps the fetched files byte for byte. Older indexes remain readable but cannot be promoted without a reviewed identifier.
 
 A file that a new index no longer names stays in CloudKit for at least a day, so nobody loses a download that is under way.
 
@@ -78,7 +80,7 @@ The secrets belong to two environments of the repository. Both accept only the b
 
 ### What the logs do not say
 
-Everybody can load the database, run this code and compare the result. With the size or the checksum of a published catalog, they could find out by trying which podcasts are on the private list. So no message has a size, a checksum or the ID of a podcast, and no run keeps its files. A change to the scripts or workflows must keep it that way.
+Everybody can load the database, run this code and compare the result. With the size or the checksum of a published catalog, they could find out by trying which podcasts are on the private list. So no message has a size, a checksum or the ID of a podcast, and no run keeps its files. The publisher reports fixed error categories and standard HTTP status codes. It keeps response bodies, record names, user IDs and exception details out of the log.
 
 ## Add bindings for a language
 

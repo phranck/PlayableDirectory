@@ -1,5 +1,4 @@
-# Builds the directory every week and publishes it in CloudKit Development, where test versions of the app read it. Where anything
-# fails, the directory before stays in use. production.yml passes it on to the released app.
+# Publish a complete directory in Development and record the verified publication for review.
 #
 # Everybody can read the log of a run. build_directory.py explains what must not be in it.
 name: Directory
@@ -61,21 +60,16 @@ jobs:
           arguments=("$RUNNER_TEMP/directory")
           [[ ! -e $RUNNER_TEMP/previous.json ]] || arguments+=("$RUNNER_TEMP/previous.json")
           ./build.sh "${arguments[@]}"
+      # Prepare public counts before switching the index. Only a verified publication starts the record job.
       - name: Publish it
+        id: summary
         env:
           CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY_ID }}
           CLOUDKIT_KEY: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY }}
         run: python3 publish.py development "$RUNNER_TEMP/directory"
-      # Only numbers that everybody can count in the database. The sizes and checksums of the index stay here.
-      - name: Count the podcasts
-        id: summary
-        run: |
-          summary=$(jq -c '{database: .date, podcasts: ([.catalogs[].count] | add), languages: (.catalogs | map({(.language): .count}) | add)}' \
-            "$RUNNER_TEMP/directory/index.json")
-          echo "summary=$summary" >> "$GITHUB_OUTPUT"
   # Has no secret, so the job that may write into the repository knows nothing worth hiding.
   record:
-    name: Record the numbers
+    name: Record the active Development publication
     needs: publish
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -91,6 +85,7 @@ jobs:
         env:
           SUMMARY: ${{ needs.publish.outputs.summary }}
         run: |
+          [[ -n $SUMMARY ]] || { echo "::error::Missing summary for the active Development publication."; exit 1; }
           jq --arg published "$(date -u +%F)" '{published: $published} + .' <<< "$SUMMARY" > directory.json
           git add directory.json
           git diff --cached --quiet && exit 0
@@ -98,3 +93,6 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -q -m "Chore: Record the directory of $(jq -r .database directory.json)"
           git push -q
+      - name: Report a missing publication record
+        if: failure()
+        run: echo "::error::Development is active. Recording directory.json failed."
