@@ -1,0 +1,18 @@
+// What the public database of `iCloud.work.layered.playable` has to know for the directory, in the CloudKit Schema
+// Language. Nothing imports it by itself. Export the present schema first and add this to it, because an import with a
+// type missing can remove that type.
+DEFINE SCHEMA
+
+    // Who may publish the directory. Only the users of our server-to-server keys get it, in the CloudKit Console: record type
+    // Users, record of the user, roles. A role that has reached Production cannot be removed any more.
+    CREATE ROLE DirectoryPublisher;
+
+    // The record names have an index so that publish.py finds old parts.
+    // Everybody can read them. Only who has the role adds some, and only who made a record changes or removes it.
+    RECORD TYPE Directory (
+        "___recordID" REFERENCE QUERYABLE,
+        data ASSET,
+        GRANT READ TO "_world",
+        GRANT CREATE TO DirectoryPublisher,
+        GRANT WRITE TO "_creator"
+    );

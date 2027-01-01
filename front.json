@@ -1,0 +1,1082 @@
+{
+ "de": [
+  {
+   "id": "9dfbd227-a87b-48ea-9229-9da5f0331b7a",
+   "feed": "https://feeds.lagedernation.org/feeds/ldn-mp3.xml",
+   "title": "Lage der Nation - der Politik-Podcast aus Berlin",
+   "author": "Philip Banse & Ulf Buermeyer"
+  },
+  {
+   "id": "7c8fbc4b-072d-53b7-b038-144af89d6146",
+   "feed": "https://feeds.megaphone.fm/GLT4060321204",
+   "title": "Fest & Flauschig",
+   "author": "Jan Böhmermann & Olli Schulz"
+  },
+  {
+   "id": "46fad5d7-5603-5bb4-9858-1ed98bd33cb0",
+   "feed": "https://cdn.julephosting.de/podcasts/1355-lanz-precht/feed.rss",
+   "title": "Lanz + Precht",
+   "author": "ZDF, Markus Lanz & Richard David Precht"
+  },
+  {
+   "id": "a9fd37ba-f456-50a5-af04-1e158c734ef2",
+   "feed": "https://geschichten-aus-der-geschichte.podigee.io/feed/mp3",
+   "title": "Geschichten aus der Geschichte",
+   "author": "Richard Hemmer und Daniel Meßner"
+  },
+  {
+   "id": "1a5d8a2e-ea12-442a-8ddc-670bdacdea83",
+   "feed": "https://logbuch-netzpolitik.de/feed/mp3",
+   "title": "Logbuch:Netzpolitik",
+   "author": "Metaebene Personal Media - Tim Pritlove"
+  },
+  {
+   "id": "60489a00-ccbb-42ec-87f3-a090c961e8dc",
+   "feed": "https://feeds.metaebene.me/freakshow/mp3",
+   "title": "Freak Show",
+   "author": "Metaebene Personal Media - Tim Pritlove"
+  },
+  {
+   "id": "062ee5d2-cb21-57d5-bdc4-7f0f43b5efb2",
+   "feed": "https://podcastd45a61.podigee.io/feed/mp3",
+   "title": "Stay Forever - Retrogames & Technik",
+   "author": "Stay Forever Team"
+  },
+  {
+   "id": "befe1578-4ea6-500d-89c0-3ff5c0f8b95c",
+   "feed": "https://mordlust-podcast.podigee.io/feed/mp3",
+   "title": "Mordlust",
+   "author": "Paulina Krasa & Laura Wohlers"
+  },
+  {
+   "id": "233b767f-e47f-54b5-9def-bfa17d85f34a",
+   "feed": "https://feeds.simplecast.com/dnJhzmyN",
+   "title": "Verbrechen",
+   "author": "DIE ZEIT"
+  },
+  {
+   "id": "42896eac-99e6-5ef9-baa5-c89d0746d05e",
+   "feed": "https://baywatch-berlin.podigee.io/feed/mp3",
+   "title": "Baywatch Berlin",
+   "author": "Klaas Heufer-Umlauf, Thomas Schmitt, Jakob Lundt & Studio Bummens"
+  },
+  {
+   "id": "10651b33-423a-5a29-b094-56d701d02c5b",
+   "feed": "http://feeds.feedburner.com/HotelMatze",
+   "title": "Hotel Matze",
+   "author": "Mit Vergnügen"
+  },
+  {
+   "id": "bdb8048e-6649-5abe-b851-3e83d1375178",
+   "feed": "https://feeds.simplecast.com/Y_bRXaw2",
+   "title": "Alles gesagt?",
+   "author": "DIE ZEIT"
+  },
+  {
+   "id": "ea275168-fc37-5090-ae0b-3d2c6f03ca99",
+   "feed": "https://feeds.simplecast.com/Xtqjn37O",
+   "title": "Was jetzt?",
+   "author": "DIE ZEIT"
+  },
+  {
+   "id": "9320b4e9-188e-5054-986c-bb9dc8dcac10",
+   "feed": "https://omr.podigee.io/feed/mp3",
+   "title": "OMR Podcast",
+   "author": "Philipp Westermeyer - OMR"
+  },
+  {
+   "id": "39feb0ba-9dd0-544e-b31f-7fc0b50e8a03",
+   "feed": "https://feeds.megaphone.fm/LINDALA4208458418",
+   "title": "Doppelgänger",
+   "author": "Philipp Glöckler, Philipp Klöckner"
+  },
+  {
+   "id": "47d3dbf1-f7ca-52bc-82f8-0e2c3e2e1c02",
+   "feed": "https://sternengeschichten.podigee.io/feed/mp3",
+   "title": "Sternengeschichten",
+   "author": "Florian Freistetter"
+  },
+  {
+   "id": "ed4729fd-ec5a-5605-a808-ed0a4fe66271",
+   "feed": "https://minkorrekt.podigee.io/feed/aac",
+   "title": "Methodisch inkorrekt!",
+   "author": "Methodisch inkorrekt!"
+  },
+  {
+   "id": "9f34f470-8377-5201-81f4-c4d2d3f0134c",
+   "feed": "https://jung-naiv.podigee.io/feed/mp3",
+   "title": "Jung & Naiv",
+   "author": "Tilo Jung"
+  },
+  {
+   "id": "a85e6774-51af-5139-8211-599f007ac08a",
+   "feed": "https://apokalypse-und-filterkaffee.podigee.io/feed/mp3",
+   "title": "Apokalypse & Filterkaffee",
+   "author": "Micky Beisenherz & Studio Bummens"
+  },
+  {
+   "id": "f34b29a2-c4ab-5bb7-94d1-fd2ba47606f1",
+   "feed": "https://handelsblatt-morningbriefing.podigee.io/feed/mp3",
+   "title": "Handelsblatt Morning Briefing - News aus Wirtschaft, Politik und Finanzen",
+   "author": "Friederike Hofmann, Sven Prange und die Handelsblatt Redaktion, Handelsblatt"
+  },
+  {
+   "id": "50aecc1f-abbe-5413-af9b-e48d9d218521",
+   "feed": "https://www.deutschlandfunk.de/podcast-104.xml",
+   "title": "Der Tag",
+   "author": "Deutschlandfunk"
+  },
+  {
+   "id": "ace0917e-0e28-58dc-b128-eae1e108a052",
+   "feed": "https://feeds.hoaxilla.com/hoaxilla",
+   "title": "Hoaxilla - Der skeptische Podcast",
+   "author": "Alexa & Alexander"
+  },
+  {
+   "id": "0f9a8b98-7db2-43f7-b034-09992ee522d3",
+   "feed": "https://einschlafen-podcast.de/feed/mp3/",
+   "title": "Einschlafen Podcast",
+   "author": "Toby Baier"
+  },
+  {
+   "id": "3d221221-ac0b-5a9b-be34-a2dcea0f2ab2",
+   "feed": "https://www.bitsundso.de/feed/",
+   "title": "Bits und so",
+   "author": "Undsoversum GmbH"
+  },
+  {
+   "id": "e963d9f1-2001-5523-a146-73ff7794cef6",
+   "feed": "https://feeds.acast.com/public/shows/0301869f-de1f-4fac-97f9-ed5bf6faab23",
+   "title": "DAS PODCAST UFO",
+   "author": "Stefan Titze, Florentin Will"
+  },
+  {
+   "id": "74ede911-4a3b-5c2b-8f69-534fad5baa60",
+   "feed": "https://wrint.network.podigee.io/feed/mp3",
+   "title": "wrint: gespräche zum runterladen",
+   "author": "Holger Klein"
+  },
+  {
+   "id": "15e8ea13-6027-51f6-a845-cfab717eba08",
+   "feed": "https://copa-ts-podcast.podigee.io/feed/mp3",
+   "title": "Copa TS",
+   "author": "Tommi Schmitt & Studio Bummens"
+  },
+  {
+   "id": "e0b8333f-b7fc-5d23-a94f-d160880789b7",
+   "feed": "https://feeds.soundcloud.com/users/soundcloud:users:479331222/sounds.rss",
+   "title": "Sicherheitshalber",
+   "author": "Der Podcast zur sicherheitspolitischen Lage in Deutschland, Europa und der Welt."
+  },
+  {
+   "id": "6f40e256-dcca-57c5-a928-25553d6c8edc",
+   "feed": "https://feeds.megaphone.fm/GLT9787442816",
+   "title": "Kaulitz Hills - Senf aus Hollywood",
+   "author": "Spotify & Bill und Tom Kaulitz"
+  },
+  {
+   "id": "66ca1a1d-0a63-5f88-8e89-97593e45bc94",
+   "feed": "https://feeds.acast.com/public/shows/68935df5eef665d629ba5e4c",
+   "title": "Was bisher geschah - Geschichtspodcast",
+   "author": "Joachim Telgenbüscher, Nils Minkmar"
+  },
+  {
+   "id": "206be2cd-219c-5363-bf2a-0414dce3071b",
+   "feed": "https://ct-uplink.podigee.io/feed/mp3",
+   "title": "c’t uplink - der IT-Podcast aus Nerdistan",
+   "author": "c’t Magazin"
+  },
+  {
+   "id": "e487d548-1e08-54db-84a1-a005c43a3d50",
+   "feed": "https://allesaufaktien.podigee.io/feed/mp3",
+   "title": "Alles auf Aktien – Die täglichen Finanzen-News",
+   "author": "WELT"
+  },
+  {
+   "id": "bef036c6-9de9-56c1-8972-fcb1267b02bd",
+   "feed": "https://mordaufex.podigee.io/feed/mp3",
+   "title": "MORD AUF EX",
+   "author": "Leonie Bartsch & Linn Schütze"
+  },
+  {
+   "id": "80718b29-4257-5a8b-a563-16536d52a36a",
+   "feed": "http://www.deutschlandfunknova.de/podcast/eine-stunde-history",
+   "title": "Eine Stunde History - Deutschlandfunk Nova",
+   "author": "Deutschlandfunk Nova"
+  },
+  {
+   "id": "26a2eeb6-8c56-5f4a-a4fa-d45ae85d3873",
+   "feed": "https://feeds.br.de/iq-wissenschaft-und-forschung/feed.xml",
+   "title": "IQ - Wissenschaft und Forschung",
+   "author": "Bayerischer Rundfunk"
+  },
+  {
+   "id": "039f4dad-891c-51f8-903d-879c84466234",
+   "feed": "https://podcastc5270b.podigee.io/feed/mp3",
+   "title": "Holger ruft an",
+   "author": "Übermedien"
+  },
+  {
+   "id": "261d39b1-e50b-536e-bad5-15abc73e7118",
+   "feed": "https://feeds.simplecast.com/br4J_MDH",
+   "title": "Servus. Grüezi. Hallo.",
+   "author": "DIE ZEIT"
+  },
+  {
+   "id": "091dc987-5d48-5eed-aaf6-3497f668b873",
+   "feed": "https://www.ndr.de/podcast/podcast2998.xml",
+   "title": "Streitkräfte und Strategien",
+   "author": "NDR"
+  },
+  {
+   "id": "c870be6a-09f2-5970-b807-51ebde887568",
+   "feed": "https://www.spreaker.com/show/7072853/episodes/feed",
+   "title": "Verbrechen von Nebenan",
+   "author": "Ricko-Linus"
+  },
+  {
+   "id": "8ca94991-fafb-5dba-ace8-bcfd50954296",
+   "feed": "https://feeds.br.de/true-crime/feed.xml",
+   "title": "Bayern 3 True Crime",
+   "author": "Bayerischer Rundfunk"
+  },
+  {
+   "id": "3bfe5272-b353-51bc-94b8-99d05be29c36",
+   "feed": "https://feeds.acast.com/public/shows/d491784a-c970-4412-a03c-b042cb6f6338",
+   "title": "Weltwach – Abenteuer. Reisen. Leben. | Expeditionen, Natur & Wissenschaft",
+   "author": "Weltwach / Erik Lorenz"
+  },
+  {
+   "id": "44fa5aea-44fb-5f19-8276-ee3a961641e4",
+   "feed": "https://www.kakadu.de/kakadu-104.xml",
+   "title": "Kakadu – Der Kinderpodcast",
+   "author": "Deutschlandfunk Kultur"
+  }
+ ],
+ "en": [
+  {
+   "id": "5ad06a42-5e55-54d4-aaf5-6bcb89428199",
+   "feed": "https://cdn.atp.fm/rss/public?wtvryzdm",
+   "title": "Accidental Tech Podcast",
+   "author": "Marco Arment, Casey Liss, John Siracusa"
+  },
+  {
+   "id": "f1ebeaa1-bc5a-534f-8528-0738ae374d55",
+   "feed": "https://www.thisamericanlife.org/podcast/rss.xml",
+   "title": "This American Life",
+   "author": "This American Life"
+  },
+  {
+   "id": "17457c36-46b7-5d1a-825b-0860515bea7d",
+   "feed": "https://feeds.feedburner.com/radiolab",
+   "title": "Radiolab",
+   "author": "WNYC Studios"
+  },
+  {
+   "id": "304b84f0-07b0-5265-b6b7-da5cf5aeb56e",
+   "feed": "https://feeds.simplecast.com/54nAGcIl",
+   "title": "The Daily",
+   "author": "The New York Times"
+  },
+  {
+   "id": "2d7400e3-bacb-52fd-aabc-0da55e39f98b",
+   "feed": "https://feeds.simplecast.com/xl36XBC2",
+   "title": "Serial",
+   "author": "Serial Productions & The New York Times"
+  },
+  {
+   "id": "79c2bf9a-f5d4-5dcf-a084-9277d62dd8da",
+   "feed": "https://feeds.simplecast.com/BqbsxVfO",
+   "title": "99% Invisible",
+   "author": "Roman Mars"
+  },
+  {
+   "id": "a0795832-5e65-5bad-be6c-5bd724e4f62f",
+   "feed": "https://feeds.npr.org/510289/podcast.xml",
+   "title": "Planet Money",
+   "author": "NPR"
+  },
+  {
+   "id": "ad7d69e9-8261-52c7-adcc-67826489d8e8",
+   "feed": "https://feeds.simplecast.com/Y8lFbOT4",
+   "title": "Freakonomics Radio",
+   "author": "Freakonomics Radio + Stitcher"
+  },
+  {
+   "id": "9486d50c-eb78-591c-a1b2-3beb07bb0b4e",
+   "feed": "https://omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/A91018A4-EA4F-4130-BF55-AE270180C327/44710ECC-10BB-48D1-93C7-AE270180C33E/podcast.rss",
+   "title": "Stuff You Should Know",
+   "author": "iHeartPodcasts"
+  },
+  {
+   "id": "f7145b6c-bc04-5fa9-b313-38d85ed4125d",
+   "feed": "https://feeds.npr.org/381444908/podcast.xml",
+   "title": "Fresh Air",
+   "author": "NPR"
+  },
+  {
+   "id": "86d16642-e0cf-506b-81a2-c9f6f973e835",
+   "feed": "https://feeds.simplecast.com/dHoohVNH",
+   "title": "Conan O’Brien Needs A Friend",
+   "author": "Team Coco & Earwolf"
+  },
+  {
+   "id": "455dcddb-ce94-5de7-bad9-f4cdb266574c",
+   "feed": "https://feeds.simplecast.com/hNaFxXpO",
+   "title": "SmartLess",
+   "author": "Jason Bateman, Sean Hayes, Will Arnett"
+  },
+  {
+   "id": "1cd3128e-4576-5cd8-b53d-91f5da51f32c",
+   "feed": "https://feeds.simplecast.com/qm_9xx0g",
+   "title": "Crime Junkie",
+   "author": "Audiochuck"
+  },
+  {
+   "id": "d71bb852-91ce-5976-80a6-6cd6510d3c22",
+   "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/bdde8bb3-169d-43b1-91d3-b24c0047969c/f450d41f-16bc-4ecd-8f6c-b24c004796e2/podcast.rss",
+   "title": "My Favorite Murder with Karen Kilgariff and Georgia Hardstark",
+   "author": "Exactly Right and iHeartPodcasts"
+  },
+  {
+   "id": "055adbc1-09e9-532f-b1c5-3f59c675b745",
+   "feed": "https://feeds.megaphone.fm/GLT4787413333",
+   "title": "The Rest Is History",
+   "author": "Goalhanger"
+  },
+  {
+   "id": "ad29c59d-6b87-536e-ba2e-9a293a75e758",
+   "feed": "https://feeds.megaphone.fm/GLT9190936013",
+   "title": "The Rest Is Politics",
+   "author": "Goalhanger"
+  },
+  {
+   "id": "b853d39c-98d5-5e0e-9f42-318ea8e1971b",
+   "feed": "https://feeds.simplecast.com/kwWc0lhf",
+   "title": "Hidden Brain",
+   "author": "Hidden Brain, Shankar Vedantam"
+  },
+  {
+   "id": "b41196ee-c78b-56e2-8514-4814a2ee9a60",
+   "feed": "https://audioboom.com/channels/5166624.rss",
+   "title": "Pod Save America",
+   "author": "Pod Save America"
+  },
+  {
+   "id": "f797440e-9dbd-5cd7-bd9d-a6b6fc303589",
+   "feed": "https://daringfireball.net/thetalkshow/rss",
+   "title": "The Talk Show With John Gruber",
+   "author": "Daring Fireball / John Gruber"
+  },
+  {
+   "id": "629e5716-a74a-5777-92c6-dc9f0e6c61e5",
+   "feed": "https://relay.fm/upgrade/feed",
+   "title": "Upgrade",
+   "author": "Relay"
+  },
+  {
+   "id": "2197fa95-e68f-54d9-89f2-e01963d762e3",
+   "feed": "https://relay.fm/connected/feed",
+   "title": "Connected",
+   "author": "Relay"
+  },
+  {
+   "id": "b9a7d0a1-3b91-597f-91c0-f4f111e004cc",
+   "feed": "https://relay.fm/cortex/feed",
+   "title": "Cortex",
+   "author": "Relay"
+  },
+  {
+   "id": "7eeae9d1-141e-5133-9e8f-6c1da695e40c",
+   "feed": "https://lexfridman.com/feed/podcast/",
+   "title": "Lex Fridman Podcast",
+   "author": "Lex Fridman"
+  },
+  {
+   "id": "fd5c970b-b096-5494-adaf-8b6c3b10c678",
+   "feed": "https://feeds.transistor.fm/acquired",
+   "title": "Acquired",
+   "author": "Ben Gilbert and David Rosenthal"
+  },
+  {
+   "id": "003466b5-9504-53a9-a5ab-33563c3a82eb",
+   "feed": "https://feeds.megaphone.fm/recodedecode",
+   "title": "Decoder with Nilay Patel",
+   "author": "The Verge"
+  },
+  {
+   "id": "b9daf664-eed0-5f5b-876a-22afdf28bd97",
+   "feed": "https://feeds.megaphone.fm/vergecast",
+   "title": "The Vergecast",
+   "author": "The Verge"
+  },
+  {
+   "id": "ac631a54-a629-5367-a1a5-c2e2f7c25054",
+   "feed": "https://podcast.darknetdiaries.com",
+   "title": "Darknet Diaries",
+   "author": "Jack Rhysider"
+  },
+  {
+   "id": "c7877f00-73e6-5b54-8621-1f8d02534760",
+   "feed": "https://feed.songexploder.net/SongExploder",
+   "title": "Song Exploder",
+   "author": "Hrishikesh Hirway"
+  },
+  {
+   "id": "fdeafb10-63ce-5569-bee9-b2caa3bc6d2a",
+   "feed": "https://feeds.simplecast.com/byk9wCEi",
+   "title": "Welcome to Night Vale",
+   "author": "Night Vale Presents"
+  },
+  {
+   "id": "a95ef869-c91f-5ca9-8a4e-1031e8b4c3c8",
+   "feed": "https://rss.amperwave.net/v2/feed/audacynetwork/search-engine",
+   "title": "Search Engine",
+   "author": "PJ Vogt"
+  },
+  {
+   "id": "03667b69-8f08-5c0a-924e-5e28e2782cca",
+   "feed": "https://feeds.simplecast.com/l2i9YnTd",
+   "title": "Hard Fork",
+   "author": "The New York Times"
+  },
+  {
+   "id": "e42a726a-b949-5b7c-b018-2355bbf7d906",
+   "feed": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
+   "title": "Global News Podcast",
+   "author": "BBC World Service"
+  },
+  {
+   "id": "8731f40c-3bd7-5d5f-b0f9-d878667b937d",
+   "feed": "https://podcasts.files.bbci.co.uk/b006qykl.rss",
+   "title": "In Our Time",
+   "author": "BBC Radio 4"
+  },
+  {
+   "id": "58b1a7dd-3f14-50b4-b794-fe15e7927961",
+   "feed": "https://audioboom.com/channels/2399216.rss",
+   "title": "No Such Thing As A Fish",
+   "author": "No Such Thing As A Fish"
+  },
+  {
+   "id": "2c9a172c-dcba-598b-b9ad-65d92446856a",
+   "feed": "https://feeds.acast.com/public/shows/b19ac1f5-6adf-4c8b-aa1a-2af2160f99e4",
+   "title": "Off Menu with Ed Gamble and James Acaster",
+   "author": "Plosive"
+  },
+  {
+   "id": "4eefb423-8bad-590b-99c7-abf50ba1f695",
+   "feed": "https://podcasts.files.bbci.co.uk/b006qnmr.rss",
+   "title": "Desert Island Discs",
+   "author": "BBC Radio 4"
+  },
+  {
+   "id": "6007cced-b61d-5005-b01b-6c4e7b5f1987",
+   "feed": "https://feeds.npr.org/510318/podcast.xml",
+   "title": "Up First from NPR",
+   "author": "NPR"
+  },
+  {
+   "id": "1f68b982-7504-5f55-a617-d69ac934ba2e",
+   "feed": "https://feeds.megaphone.fm/hubermanlab",
+   "title": "Huberman Lab",
+   "author": "Scicomm Media"
+  },
+  {
+   "id": "4acd9154-4619-5ea2-bd4d-104355156883",
+   "feed": "https://feeds.simplecast.com/82FI35Px",
+   "title": "The Ezra Klein Show",
+   "author": "New York Times Opinion"
+  },
+  {
+   "id": "623a109b-8a05-5595-91ac-b1302cf19876",
+   "feed": "https://feeds.feedburner.com/TEDTalks_video",
+   "title": "TED Talks Daily",
+   "author": "TED"
+  },
+  {
+   "id": "5a816e37-843e-5f11-84ef-aa41563d5091",
+   "feed": "https://feeds.npr.org/344098539/podcast.xml",
+   "title": "Wait Wait... Don't Tell Me!",
+   "author": "NPR"
+  },
+  {
+   "id": "7bc2769d-955e-546e-bb39-2707603300bd",
+   "feed": "https://feeds.megaphone.fm/VMP7924981569",
+   "title": "Criminal",
+   "author": "Vox Media Podcast Network"
+  },
+  {
+   "id": "7ea99b61-f638-5dee-9c88-bdeb9813fb99",
+   "feed": "https://feeds.feedburner.com/science-friday/",
+   "title": "Science Friday",
+   "author": "Science Friday and WNYC Studios"
+  },
+  {
+   "id": "e07bddb8-0b7c-53da-a443-163a2ba67efb",
+   "feed": "https://snap.feed.snapjudgment.org",
+   "title": "Snap Judgment",
+   "author": "Snap Judgment and PRX"
+  },
+  {
+   "id": "5059f52b-dfb6-5bd1-b098-057e4052ca8d",
+   "feed": "https://feeds.soundcloud.com/users/soundcloud:users:211911700/sounds.rss",
+   "title": "Chapo Trap House",
+   "author": "Chapo Trap House"
+  },
+  {
+   "id": "205ee2ff-3cce-5386-8edb-d659a21988ce",
+   "feed": "https://feeds.megaphone.fm/trashtaste",
+   "title": "Trash Taste Podcast",
+   "author": "Trash Taste Podcast"
+  },
+  {
+   "id": "808deca1-629d-5b6e-b970-ef35b1229ec7",
+   "feed": "https://feeds.simplecast.com/wgl4xEgL",
+   "title": "EconTalk",
+   "author": "Russ Roberts"
+  },
+  {
+   "id": "a5b732d4-0f0c-586c-8b86-eedcc394e6ef",
+   "feed": "https://feeds.twit.tv/twit.xml",
+   "title": "This Week in Tech (Audio)",
+   "author": "TWiT"
+  },
+  {
+   "id": "f771fb10-b0d5-5617-92f5-c4cf4170375e",
+   "feed": "https://rss.amperwave.net/v2/feed/audacynetwork/office-ladies",
+   "title": "Office Ladies",
+   "author": "Audacy & Jenna Fischer and Angela Kinsey"
+  }
+ ],
+ "fr": [
+  {
+   "id": "089c0b88-78ea-5e04-b267-1cf87192eeb2",
+   "feed": "https://feeds.audiomeans.fr/feed/f02d124c-01fa-4ddc-a6fe-9363f52c58bc.xml",
+   "title": "Transfert",
+   "author": "Slate.fr Podcasts"
+  },
+  {
+   "id": "77c1b066-2100-5064-834b-4e4950abd01f",
+   "feed": "https://feeds.acast.com/public/shows/95497e34-ecc2-596a-b910-bb3342918621",
+   "title": "HugoDécrypte - Actus et interviews",
+   "author": "Hugo Décrypte"
+  },
+  {
+   "id": "d52737dd-d5ec-5dd0-a46e-a90d83967536",
+   "feed": "https://feeds.audiomeans.fr/feed/b4a5ee3a-9230-4f9f-988d-2ae156a2d5a9.xml",
+   "title": "Génération Do It Yourself",
+   "author": "Matthieu Stefani | Collision Productions"
+  },
+  {
+   "id": "71277874-8191-5e78-964a-443d54d90ba9",
+   "feed": "https://radiofrance-podcast.net/podcast09/podcast_0b91efaf-26e6-11e4-907f-782bcb6744eb.xml",
+   "title": "Affaires sensibles",
+   "author": "France Inter"
+  },
+  {
+   "id": "d01b120e-f691-5082-96a5-2d28e37ea9dd",
+   "feed": "https://feeds.audiomeans.fr/feed/7773697e-dd5d-4650-808b-158712520883.xml",
+   "title": "Hondelatte Raconte",
+   "author": "Europe 1"
+  },
+  {
+   "id": "2c6b429c-ddca-5ce7-ae7e-5fde63da09f1",
+   "feed": "https://radiofrance-podcast.net/podcast09/podcast_c951e8a9-6121-4400-a3ef-5f9c958d36c3.xml",
+   "title": "Le Cours de l'histoire",
+   "author": "France Culture"
+  },
+  {
+   "id": "d78d7e5f-b2c8-5c50-9b8c-cdd29b3e804c",
+   "feed": "https://feeds.acast.com/public/shows/66057de88268a800162cadf2",
+   "title": "Choses à Savoir - Culture générale",
+   "author": "Choses à Savoir"
+  },
+  {
+   "id": "dbb10093-b856-585b-853b-b7ca38f1bf9b",
+   "feed": "https://feeds.audiomeans.fr/feed/d9cd7538-7491-4873-b0c4-90ccba60ccf6.xml",
+   "title": "Les Couilles sur la table",
+   "author": "Binge Audio"
+  },
+  {
+   "id": "a20e2091-1e95-50c7-b394-1a2c7513ca94",
+   "feed": "https://feeds.acast.com/public/shows/43160adc-fadd-4764-b93f-aa1ca93f22bf",
+   "title": "Underscore_",
+   "author": "Micode"
+  },
+  {
+   "id": "a6ee85b8-2bc2-5606-af20-887e5f1e57cc",
+   "feed": "https://radiofrance-podcast.net/podcast09/podcast_5e238698-941a-4afc-8883-dbecfda89821.xml",
+   "title": "La Terre au carré",
+   "author": "France Inter"
+  },
+  {
+   "id": "e384e39f-b6f2-5f45-b616-0a4e226f4d83",
+   "feed": "https://radiofrance-podcast.net/podcast09/podcast_c266b241-3ed9-47ed-912f-4eabdc2f0275.xml",
+   "title": "Le masque et la plume",
+   "author": "France Inter"
+  },
+  {
+   "id": "bce75532-8870-548e-b40a-e243a01d2573",
+   "feed": "https://feeds.simplecast.com/VVMraBM_",
+   "title": "L'After Foot",
+   "author": "RMC"
+  },
+  {
+   "id": "9efb0429-a096-5777-bb91-517694a50fe1",
+   "feed": "https://feeds.simplecast.com/8bxI9MLf",
+   "title": "Super Moscato Show",
+   "author": "RMC"
+  },
+  {
+   "id": "b3e8eb53-c95b-53f2-9721-f96b8e4a7684",
+   "feed": "https://feeds.megaphone.fm/BABA3636667739",
+   "title": "Home(icides)",
+   "author": "Bababam"
+  },
+  {
+   "id": "f3fff9b3-0990-5cf5-9010-e5f2cf52b8b0",
+   "feed": "https://feeds.acast.com/public/shows/65294b6074eb720012379a6a",
+   "title": "InPower par Louise Aubery",
+   "author": "MyBetterSelf"
+  },
+  {
+   "id": "93599590-4545-5a7e-aa79-c59788cf15ac",
+   "feed": "https://feeds.acast.com/public/shows/81a0b207-ecb9-4da6-b08a-64d929b67b6b",
+   "title": "Un Bon Moment avec Kyan KHOJANDI et NAVO",
+   "author": "Kyan Khojandi & Navo"
+  },
+  {
+   "id": "8e6745a2-f139-5461-896c-77361fbd53d7",
+   "feed": "https://feeds.audiomeans.fr/feed/64ee3763-1a46-44c2-8640-3a69405a3ad8.xml",
+   "title": "Le Collimateur",
+   "author": "Alexandre Jubelin / Binge Audio"
+  },
+  {
+   "id": "9c4710b3-0bf2-5a6d-9e82-b1eaf20cb8b8",
+   "feed": "https://feeds.audiomeans.fr/feed/de5ba943-e720-4988-a518-40404f231ff3.xml",
+   "title": "L'Heure Du Crime",
+   "author": "RTL"
+  },
+  {
+   "id": "2d77f408-6460-57a1-94c2-ae48fc2e08e6",
+   "feed": "https://feeds.soundcloud.com/users/soundcloud:users:248510865/sounds.rss",
+   "title": "Mon Carnet, l'actu numérique",
+   "author": "Bruno Guglielminetti"
+  },
+  {
+   "id": "c38f4d07-a8c5-5e31-aa38-b5fdb359db87",
+   "feed": "https://feeds.acast.com/public/shows/9f905938-baf3-4214-bd26-65999b4899d7",
+   "title": "Code source",
+   "author": "Le Parisien"
+  },
+  {
+   "id": "0e502e7a-ca85-5ad4-a02d-c3d87cae5256",
+   "feed": "https://feeds.acast.com/public/shows/68db9d2509b1c365e44318ca",
+   "title": "L'Heure du Monde",
+   "author": "Le Monde"
+  },
+  {
+   "id": "a056082e-3806-5987-94f7-c9f98448f695",
+   "feed": "https://feeds.acast.com/public/shows/62346bef537b8400142d2093",
+   "title": "Happy Work - Management & bien-être au travail",
+   "author": "Gaël Chatelain-Berry"
+  },
+  {
+   "id": "2a1fef43-4115-56cd-a29e-d1bd698f5467",
+   "feed": "https://feeds.audiomeans.fr/feed/7c44ef0d-1d1c-4230-9da1-b2e4f839108c.xml",
+   "title": "Au Cœur de l'Histoire",
+   "author": "Europe 1"
+  },
+  {
+   "id": "08ec7c1f-4ccc-587c-b73c-82fc73b8f390",
+   "feed": "https://feeds.audiomeans.fr/feed/f57a29ac-5ce1-423d-8ca2-82369d9ca230.xml",
+   "title": "Small Talk - Konbini",
+   "author": "Konbini"
+  },
+  {
+   "id": "827c05ef-3e87-51fc-a3f2-577f7fa298d6",
+   "feed": "https://feeds.soundcloud.com/users/soundcloud:users:147058082/sounds.rss",
+   "title": "Passion Médiévistes",
+   "author": "Fanny Cohen Moreau"
+  },
+  {
+   "id": "8beb2232-8427-5957-854a-316d70843fcf",
+   "feed": "https://feeds.audiomeans.fr/feed/d6ddb849-3100-43b2-91a5-93f54fe4c4b5.xml",
+   "title": "Tech Café : tech & IA",
+   "author": "Guillaume Vendé"
+  }
+ ],
+ "es": [
+  {
+   "id": "c7e51f59-172d-50aa-8916-4628e575b64a",
+   "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/b3c9b6e7-72ba-45c4-aff9-b1e7012d213b/092b66a8-4329-4183-bb12-b1e7012d216f/podcast.rss",
+   "title": "Radio Ambulante",
+   "author": "My Cultura, Radio Ambulante and iHeartPodcasts"
+  },
+  {
+   "id": "0d8191fa-1444-51e2-bdc3-8d5f7e84423c",
+   "feed": "https://fapi-top.prisasd.com/podcast/playser/nadie_sabe_nada/itunestfp/podcast.xml",
+   "title": "Nadie Sabe Nada",
+   "author": "SER Podcast"
+  },
+  {
+   "id": "233ed6f3-d2ed-5374-9af1-ab2188d5b8f0",
+   "feed": "https://feeds.simplecast.com/PnBY9sJF",
+   "title": "El hilo",
+   "author": "Radio Ambulante Studios"
+  },
+  {
+   "id": "da2da2e0-1351-5dd8-980e-c81be49afbaf",
+   "feed": "https://feeds.ivoox.com/feed_fg_f1661078_filtro_1.xml",
+   "title": "La Ruina",
+   "author": "La Ruina"
+  },
+  {
+   "id": "481b0b74-cb2b-5a9f-8ea3-cae68572569c",
+   "feed": "https://feeds.simplecast.com/TjkG2gz_",
+   "title": "Leyendas Legendarias",
+   "author": "Sonoro | SINCO"
+  },
+  {
+   "id": "1e9e0659-8591-557e-b884-e8fd92ad45ae",
+   "feed": "https://feeds.simplecast.com/xE9e0As4",
+   "title": "La Cotorrisa",
+   "author": "La Cotorrisa Podcast"
+  },
+  {
+   "id": "6d848404-cba7-51c6-aa33-77a46acd2ed7",
+   "feed": "https://anchor.fm/s/10caf1dbc/podcast/rss",
+   "title": "Escuela de Nada",
+   "author": "Escuela de Nada"
+  },
+  {
+   "id": "6b1749de-c51b-5328-a522-9bfe313395e5",
+   "feed": "https://feeds.megaphone.fm/EOM2256929256",
+   "title": "No es el fin del mundo",
+   "author": "El Orden Mundial"
+  },
+  {
+   "id": "620137b7-ee93-520f-ba5d-c4c2daf2244c",
+   "feed": "https://www.omnycontent.com/d/playlist/26708dff-8243-49e4-a5b6-adb700ec9cae/a7906eb0-d14b-4bc1-a048-ae30009a0e51/3ec1b1fa-5520-4b11-b8f2-ae30009a0e77/podcast.rss",
+   "title": "Hoy en EL PAÍS",
+   "author": "EL PAÍS"
+  },
+  {
+   "id": "e5b402d2-004e-50cf-91c1-e66765a28764",
+   "feed": "http://feeds.feedburner.com/todopoderosos",
+   "title": "Todopoderosos",
+   "author": "Todopoderosos"
+  },
+  {
+   "id": "9fad9c72-31c3-5aa4-8e32-d61492673da1",
+   "feed": "https://feeds.ivoox.com/feed_fg_f1757774_filtro_1.xml",
+   "title": "Loop Infinito (by Xataka)",
+   "author": "Webedia"
+  },
+  {
+   "id": "29daf169-3ef1-5611-9ce5-14610593e5aa",
+   "feed": "http://feeds.feedburner.com/PodcastCoffeeBreak",
+   "title": "Coffee Break: Señal y Ruido",
+   "author": "Coffee Break: Señal y Ruido"
+  },
+  {
+   "id": "28eaafe8-fd11-530c-8b5a-ff4a2c490f26",
+   "feed": "https://feeds.feedburner.com/CienciaesPodGeneral",
+   "title": "Cienciaes.com",
+   "author": "cienciaes.com"
+  },
+  {
+   "id": "32452747-073e-51c2-a749-9cadce7bf7a7",
+   "feed": "https://anchor.fm/s/e0c735b8/podcast/rss",
+   "title": "Black Mango Podcast",
+   "author": "Black Mango"
+  },
+  {
+   "id": "93b38243-4ab8-5b36-98a5-838eca79e731",
+   "feed": "https://feeds.acast.com/public/shows/68f00719c68aefb908ab6df4",
+   "title": "Tiene Sentido",
+   "author": "Eli Romero"
+  },
+  {
+   "id": "5fa8f06c-515a-5181-a9a2-a19c95773af2",
+   "feed": "https://www.omnycontent.com/d/playlist/554539c9-b3b2-431a-9f3a-ada4006d04a0/fdb7ac24-1c3a-4a0d-b03b-ada400b2e7a1/161b26db-5f85-42a9-abc8-ada6008a528b/podcast.rss",
+   "title": "Un tema Al día",
+   "author": "elDiario.es"
+  },
+  {
+   "id": "677c7675-23c3-5cc8-aed4-817a9f335aa7",
+   "feed": "https://rss.buzzsprout.com/1682368.rss",
+   "title": "Cracks Podcast con Oso Trava",
+   "author": "Oso Trava"
+  },
+  {
+   "id": "a71007c4-6a62-5d1f-b92f-7a2cf9abf5f9",
+   "feed": "https://feeds.simplecast.com/qD8JsErd",
+   "title": "Relatos de la Noche",
+   "author": "Sonoro"
+  },
+  {
+   "id": "dbef684b-afad-52cc-bb2f-f358bc433810",
+   "feed": "https://feeds.acast.com/public/shows/68b08648b7f6022e946c6a86",
+   "title": "kaizen con Jaime Rodríguez de Santiago",
+   "author": "Jaime Rodríguez de Santiago"
+  },
+  {
+   "id": "b338cd19-1ceb-53c9-b812-d07cd24742ad",
+   "feed": "https://fapi-top.prisasd.com/podcast/playser/el_larguero/itunestfp/podcast.xml",
+   "title": "El Larguero",
+   "author": "SER"
+  },
+  {
+   "id": "1de21ecb-b10b-5cbf-ac90-2f0b1fe7ef3e",
+   "feed": "https://fapi-top.prisasd.com/api/v2/feed-rss/playser/a-vivir-que-son-dos-dias/itunestfp",
+   "title": "A vivir que son dos días",
+   "author": "SER"
+  },
+  {
+   "id": "f57042d9-2ada-5218-bbe2-50d9caaee40e",
+   "feed": "http://feeds.feedburner.com/histocast",
+   "title": "HistoCast",
+   "author": "HistoCast, podcast de Historia"
+  },
+  {
+   "id": "eb3848a8-5043-51e6-8a11-70c5d0be6321",
+   "feed": "https://feeds.acast.com/public/shows/617c0d208afe370012ddf145",
+   "title": "Se Regalan Dudas",
+   "author": "Dudas Media"
+  }
+ ],
+ "ja": [
+  {
+   "id": "f067e4eb-de9d-5004-988a-cf7d4199f016",
+   "feed": "https://anchor.fm/s/6c6909bc/podcast/rss",
+   "title": "ゆる言語学ラジオ",
+   "author": "pedantic"
+  },
+  {
+   "id": "e34f3061-8324-559b-a4a0-0f65c14521b4",
+   "feed": "https://anchor.fm/s/8c2088c/podcast/rss",
+   "title": "歴史を面白く学ぶコテンラジオ （COTEN RADIO）",
+   "author": "COTEN inc."
+  },
+  {
+   "id": "6913ff53-ca2f-5bc0-b81d-444da2a42d52",
+   "feed": "https://feeds.rebuild.fm/rebuildfm",
+   "title": "Rebuild",
+   "author": "Tatsuhiko Miyagawa"
+  },
+  {
+   "id": "5a22b6ee-543d-50f9-a97e-bce9946aac61",
+   "feed": "https://bilingualnews.libsyn.com/rss",
+   "title": "バイリンガルニュース (Bilingual News)",
+   "author": "Michael & Mami"
+  },
+  {
+   "id": "9914b814-b56e-5af0-bf73-78c4bfbbd71f",
+   "feed": "https://feeds.megaphone.fm/TBS2196888898",
+   "title": "コサキン ポッドキャストDEワァオ！",
+   "author": "TBS RADIO"
+  },
+  {
+   "id": "306ffa41-40a9-5917-802b-a7185ac73440",
+   "feed": "https://feeds.megaphone.fm/TBS2679398439",
+   "title": "安住紳一郎の日曜天国",
+   "author": "TBS RADIO"
+  },
+  {
+   "id": "5ff960e6-9eca-57df-a5dc-3d4f3ce7b0c9",
+   "feed": "https://feeds.megaphone.fm/TBS3753603712",
+   "title": "アフター6ジャンクション 2",
+   "author": "TBS RADIO"
+  },
+  {
+   "id": "9db4ce12-a36a-5017-b535-26a76bb1412b",
+   "feed": "https://rss.art19.com/backspace",
+   "title": "backspace.fm",
+   "author": "backspace.fm"
+  },
+  {
+   "id": "f1315afe-819d-5994-983e-a395f66c0576",
+   "feed": "https://anchor.fm/s/7cd923f4/podcast/rss",
+   "title": "ゆるコンピュータ科学ラジオ",
+   "author": "pedantic"
+  },
+  {
+   "id": "374d416f-647a-56fe-97e0-e32cbdeefe47",
+   "feed": "https://feeds.megaphone.fm/NCB9110418240",
+   "title": "武田鉄矢・今朝の三枚おろし",
+   "author": "文化放送PodcastQR"
+  },
+  {
+   "id": "bd7fa68d-ec7f-5bcf-bc5c-7cc241962fb0",
+   "feed": "https://feeds.megaphone.fm/TBS7072964704",
+   "title": "荻上チキ・Session～発信型ニュース・プロジェクト",
+   "author": "TBS RADIO"
+  },
+  {
+   "id": "e70ca47b-6b07-59b3-a687-9804c89c3bab",
+   "feed": "https://anchor.fm/s/54f4f4d0/podcast/rss",
+   "title": "聴く講談社現代新書",
+   "author": "kodansha"
+  },
+  {
+   "id": "a29197b7-ec54-5e85-a764-b2d4957f715f",
+   "feed": "https://anchor.fm/s/52e64b08/podcast/rss",
+   "title": "サイエントーク",
+   "author": "レンとエマ"
+  },
+  {
+   "id": "7dad8639-7c90-58e0-9645-d3d68cb1ac87",
+   "feed": "https://anchor.fm/s/4ce7a51c/podcast/rss",
+   "title": "超リアルな行動心理学",
+   "author": "FERMONDO"
+  },
+  {
+   "id": "c3986ccb-c875-5446-8e68-bcacc871b371",
+   "feed": "https://anchor.fm/s/a75b304/podcast/rss",
+   "title": "愛の楽曲工房",
+   "author": "Kiyonori Higuchi"
+  },
+  {
+   "id": "b325537f-215a-50e4-ba61-5a76a503fd32",
+   "feed": "https://feed.sonicbowl.cloud/rss/a72229b2-682a-4c6f-90c7-5496a0ad1cd3/",
+   "title": "味な副音声 ～voice of food～",
+   "author": "J-WAVE"
+  },
+  {
+   "id": "bf2edd92-ec81-5041-a7b9-4dffa330bbf7",
+   "feed": "https://anchor.fm/s/81fb5eec/podcast/rss",
+   "title": "News Connect あなたと経済をつなぐ5分間 #ニュースコネクト",
+   "author": "Chronicle"
+  },
+  {
+   "id": "d8de3445-7890-54f0-8a2b-90530cf752ab",
+   "feed": "https://feeds.megaphone.fm/TBS5133789627",
+   "title": "東京ポッド許可局",
+   "author": "東京ポッド許可局"
+  },
+  {
+   "id": "ad678219-0aea-5740-9659-18fd84eb3f36",
+   "feed": "https://feeds.megaphone.fm/TBS2643761064",
+   "title": "空気階段の踊り場",
+   "author": "TBS RADIO"
+  },
+  {
+   "id": "f3c7e3b5-9876-570b-a384-a70fe4ba3cfb",
+   "feed": "https://feeds.megaphone.fm/TBS7474162925",
+   "title": "問わず語りの神田伯山",
+   "author": "TBS RADIO"
+  },
+  {
+   "id": "fd4e88ac-653e-5cd4-81e3-14a1d41eed0e",
+   "feed": "https://www.rarejob.com/dna/?feed=podcast",
+   "title": "レアジョブ英会話 Daily News Article Podcast",
+   "author": "RareJob"
+  }
+ ],
+ "tr": [
+  {
+   "id": "f7a9c12f-d31f-529c-9582-1509ae8b0231",
+   "feed": "https://feeds.megaphone.fm/medyascope",
+   "title": "Medyascope Podcast",
+   "author": "Poddict: Medyascope"
+  },
+  {
+   "id": "9efcf5f8-d2f3-554f-ae8f-f84c2bf90a4e",
+   "feed": "https://feeds.megaphone.fm/PM5261345791",
+   "title": "Fularsız Entellik",
+   "author": "Podbee Media"
+  },
+  {
+   "id": "86799094-8519-5967-97d7-91de10565df8",
+   "feed": "https://anchor.fm/s/136c3d5c/podcast/rss",
+   "title": "Merdiven Altı Terapi",
+   "author": "Deniz Dülgeroğlu"
+  },
+  {
+   "id": "f44ceace-98df-5fb7-97d2-e833d8dc2495",
+   "feed": "https://feeds.megaphone.fm/PFC3270786384",
+   "title": "Aposto Altı Otuz",
+   "author": "Aposto Radyo"
+  },
+  {
+   "id": "da9e47b5-e612-50f4-8a4e-3f957db8d976",
+   "feed": "https://feeds.transistor.fm/socrates-fc",
+   "title": "Socrates FC",
+   "author": "Socrates Dergi"
+  },
+  {
+   "id": "8daa4694-4ed7-584e-88b9-baf3dd074bb3",
+   "feed": "https://www.spreaker.com/show/4233520/episodes/feed",
+   "title": "Yeni Haller",
+   "author": "Wand Media Network"
+  },
+  {
+   "id": "1e77bbda-1acd-5ebb-ac8d-2a31ae3dee68",
+   "feed": "https://anchor.fm/s/44a38a74/podcast/rss",
+   "title": "Ortamlarda Satılacak Bilgi",
+   "author": "Podcast BPT"
+  },
+  {
+   "id": "4303cfa3-5f14-51cc-8650-6cf72de0d329",
+   "feed": "https://anchor.fm/s/1494c4b0/podcast/rss",
+   "title": "Kayıt Dışı İktisat",
+   "author": "Ceyhun Elgin"
+  },
+  {
+   "id": "e40deff5-b14d-5aaa-8d6e-b5ab21f4e277",
+   "feed": "https://feeds.megaphone.fm/rusen-cakir",
+   "title": "Ruşen Çakır",
+   "author": "Medyascope: Ruşen Çakır | Poddict"
+  },
+  {
+   "id": "b2bf21fa-1fbb-11f1-a35a-ba6a9560b963",
+   "feed": "https://evrimagaci.org/rss/podcast/1",
+   "title": "Evrim Ağacı ile Bilime Dair Her Şey!",
+   "author": "Evrim Ağacı"
+  },
+  {
+   "id": "547dde4d-442a-51c5-af22-c2306d53e695",
+   "feed": "https://feeds.megaphone.fm/kisa-dalga",
+   "title": "Kısa Dalga Podcast",
+   "author": "Kısa Dalga"
+  },
+  {
+   "id": "b1d2649a-329c-5df7-81a2-2ae0f74aa1d4",
+   "feed": "https://feeds.simplecast.com/npDtqJd7",
+   "title": "Farklı Düşün",
+   "author": "Mert Bulan, Seyfeddin Başsaraç"
+  },
+  {
+   "id": "8d1a61f7-7905-5e60-986c-d35046115b34",
+   "feed": "https://feed.podbean.com/barisozcan111hz/feed.xml",
+   "title": "Barış Özcan ile 111 Hz",
+   "author": "Podbee Media"
+  },
+  {
+   "id": "d67215c9-051a-5c88-a8ee-2d81eeeb882e",
+   "feed": "https://feeds.podcastics.com/podcastics/podcasts/rss/860_907b5ebcaf8fbc8f1d1e59503cc3c2d6.rss",
+   "title": "Bay J",
+   "author": "Kral Müzik"
+  },
+  {
+   "id": "ac75f816-a378-5433-9ede-f82dece3f3c4",
+   "feed": "https://feeds.megaphone.fm/dunyatrendleri",
+   "title": "Dünya Trendleri",
+   "author": "Aykut Balcı"
+  },
+  {
+   "id": "5c3cdead-9eb2-5a9d-90a2-a902c580eed8",
+   "feed": "https://anchor.fm/s/7cd3910/podcast/rss",
+   "title": "KALT'ın Podcast'i",
+   "author": "KALT"
+  },
+  {
+   "id": "a378c012-b638-53f4-9f4c-c3a897340245",
+   "feed": "https://feeds.transistor.fm/acik-bilinc",
+   "title": "Açık Bilinç",
+   "author": "Apaçık Radyo"
+  }
+ ]
+}

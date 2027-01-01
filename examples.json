@@ -1,0 +1,34 @@
+{
+  "de": [
+    "https://feeds.lagedernation.org/feeds/ldn-mp3.xml",
+    "https://geschichten-aus-der-geschichte.podigee.io/feed/mp3",
+    "https://feeds.metaebene.me/freakshow/mp3",
+    "https://feeds.simplecast.com/Xtqjn37O"
+  ],
+  "en": [
+    "https://feeds.simplecast.com/54nAGcIl",
+    "https://feeds.simplecast.com/BqbsxVfO",
+    "https://feeds.feedburner.com/radiolab",
+    "https://feeds.npr.org/510289/podcast.xml"
+  ],
+  "es": [
+    "https://fapi-top.prisasd.com/podcast/playser/nadie_sabe_nada/itunestfp/podcast.xml",
+    "https://feeds.ivoox.com/feed_fg_f1661078_filtro_1.xml",
+    "https://feeds.simplecast.com/PnBY9sJF"
+  ],
+  "fr": [
+    "https://radiofrance-podcast.net/podcast09/podcast_0b91efaf-26e6-11e4-907f-782bcb6744eb.xml",
+    "https://feeds.audiomeans.fr/feed/f02d124c-01fa-4ddc-a6fe-9363f52c58bc.xml",
+    "https://feeds.audiomeans.fr/feed/d7c6111b-04c1-46bc-b74c-d941a90d37fb.xml"
+  ],
+  "tr": [
+    "https://feeds.megaphone.fm/medyascope",
+    "https://feeds.megaphone.fm/PM5261345791",
+    "https://www.spreaker.com/show/5970640/episodes/feed"
+  ],
+  "ja": [
+    "https://feeds.rebuild.fm/rebuildfm",
+    "https://bilingualnews.libsyn.com/rss",
+    "https://anchor.fm/s/6c6909bc/podcast/rss"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "accepted": [
+    "https://example.com/a?b=c", "http://example.com:8080/ü", "HTTPS://example.com", "https://my_show.example.com/feed", "https://127.0.0.1/feed",
+    "https://münchen.example.com/feed", "https://例え.jp/feed", "https://xn--mnchen-3ya.example.com/feed", "https://example.com/100%/a|b"
+  ],
+  "refused": [
+    "https://%zz.com/", "https://a|b.com/", "https://{x}.com/", "https://١.com/", "https://a^b.com/", "https://-ü.com/", "https://\u05b0a.com/",
+    "https://üüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüü.com/", "https://", "example.com/feed", "file:///etc/passwd"
+  ]
+}
