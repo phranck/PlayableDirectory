@@ -1,0 +1,100 @@
+# Builds the directory every week and publishes it in CloudKit Development, where test versions of the app read it. Where anything
+# fails, the directory before stays in use. production.yml passes it on to the released app.
+#
+# Everybody can read the log of a run. build_directory.py explains what must not be in it.
+name: Directory
+on:
+  schedule:
+    # The database appears in the night to Sunday.
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      accept-changes:
+        description: Publish also where the number of podcasts differs by more than 10 % from the directory in use
+        type: boolean
+permissions: {}
+concurrency:
+  # production.yml has the same group, so it never reads a directory that is just being replaced.
+  group: directory
+defaults:
+  run:
+    # Naming the shell turns on `pipefail`.
+    shell: bash
+jobs:
+  publish:
+    name: Publish in Development
+    # A start by hand can name any branch. The environment gives its secrets only to main as well.
+    if: github.ref == 'refs/heads/main'
+    environment: development
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    outputs:
+      summary: ${{ steps.summary.outputs.summary }}
+    steps:
+      - name: Check the secrets
+        env:
+          NEVER_SUGGESTED: ${{ secrets.NEVER_SUGGESTED }}
+          CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY_ID }}
+          CLOUDKIT_KEY: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY }}
+        run: |
+          for name in NEVER_SUGGESTED CLOUDKIT_KEY_ID CLOUDKIT_KEY; do
+            [[ -n ${!name} ]] || { echo "::error::The secret for $name is missing. README.md names all secrets."; exit 1; }
+          done
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the rules
+        run: python3 -m unittest
+      - name: Get the index in use
+        if: ${{ !inputs.accept-changes }}
+        env:
+          CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY_ID }}
+          CLOUDKIT_KEY: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY }}
+        run: python3 publish.py development --previous "$RUNNER_TEMP/previous.json"
+      - name: Build the directory
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEVER_SUGGESTED: ${{ secrets.NEVER_SUGGESTED }}
+        run: |
+          arguments=("$RUNNER_TEMP/directory")
+          [[ ! -e $RUNNER_TEMP/previous.json ]] || arguments+=("$RUNNER_TEMP/previous.json")
+          ./build.sh "${arguments[@]}"
+      - name: Publish it
+        env:
+          CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY_ID }}
+          CLOUDKIT_KEY: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY }}
+        run: python3 publish.py development "$RUNNER_TEMP/directory"
+      # Only numbers that everybody can count in the database. The sizes and checksums of the index stay here.
+      - name: Count the podcasts
+        id: summary
+        run: |
+          summary=$(jq -c '{database: .date, podcasts: ([.catalogs[].count] | add), languages: (.catalogs | map({(.language): .count}) | add)}' \
+            "$RUNNER_TEMP/directory/index.json")
+          echo "summary=$summary" >> "$GITHUB_OUTPUT"
+  # Has no secret, so the job that may write into the repository knows nothing worth hiding.
+  record:
+    name: Record the numbers
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Somebody may have changed main during the run.
+          ref: main
+      # GitHub stops the schedule of a repository in which nothing happens for 60 days. This commit keeps it going.
+      - name: Commit directory.json
+        env:
+          SUMMARY: ${{ needs.publish.outputs.summary }}
+        run: |
+          jq --arg published "$(date -u +%F)" '{published: $published} + .' <<< "$SUMMARY" > directory.json
+          git add directory.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Chore: Record the directory of $(jq -r .database directory.json)"
+          git push -q

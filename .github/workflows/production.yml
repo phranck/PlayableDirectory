@@ -1,0 +1,60 @@
+# Publishes the directory of CloudKit Development in Production, where the released app reads it. It builds nothing, so exactly
+# the files get there that were tried in Development. It is started by hand only.
+#
+# The files never become an artifact, because everybody could load it and read which podcasts are not suggested.
+name: Production
+on:
+  workflow_dispatch:
+    inputs:
+      database:
+        description: The date `database` in directory.json, of the directory you tried
+        type: string
+        required: true
+permissions: {}
+concurrency:
+  # directory.yml has the same group.
+  group: directory
+defaults:
+  run:
+    # Naming the shell turns on `pipefail`.
+    shell: bash
+jobs:
+  publish:
+    name: Publish in Production
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check the secrets
+        env:
+          DEVELOPMENT_KEY_ID: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY_ID }}
+          DEVELOPMENT_KEY: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY }}
+          PRODUCTION_KEY_ID: ${{ secrets.CLOUDKIT_PRODUCTION_KEY_ID }}
+          PRODUCTION_KEY: ${{ secrets.CLOUDKIT_PRODUCTION_KEY }}
+        run: |
+          for name in DEVELOPMENT_KEY_ID DEVELOPMENT_KEY PRODUCTION_KEY_ID PRODUCTION_KEY; do
+            [[ -n ${!name} ]] || { echo "::error::The secret CLOUDKIT_$name is missing. README.md names all secrets."; exit 1; }
+          done
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get the directory from Development
+        env:
+          CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY_ID }}
+          CLOUDKIT_KEY: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY }}
+        run: python3 publish.py development --fetch "$RUNNER_TEMP/directory"
+      # The weekly run may have replaced it since somebody tried it.
+      - name: Check its date
+        env:
+          WANTED: ${{ inputs.database }}
+        run: |
+          found=$(jq -r .date "$RUNNER_TEMP/directory/index.json")
+          [[ $found == "$WANTED" ]] || { echo "::error::Development has the directory of $found now. Try that one first."; exit 1; }
+      - name: Publish it
+        env:
+          CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_PRODUCTION_KEY_ID }}
+          CLOUDKIT_KEY: ${{ secrets.CLOUDKIT_PRODUCTION_KEY }}
+        run: python3 publish.py production "$RUNNER_TEMP/directory"

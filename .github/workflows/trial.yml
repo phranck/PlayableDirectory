@@ -1,0 +1,19 @@
+# Builds the whole directory from the real database, without any secret, and publishes nothing. It shows whether a change works.
+name: Trial
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build without publishing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the directory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./build.sh --without-list "$RUNNER_TEMP/directory"
