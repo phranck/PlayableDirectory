@@ -1,6 +1,6 @@
 <div align="center">
 
-[![Checks](https://img.shields.io/github/actions/workflow/status/phranck/PlayableDirectory/checks.yml?branch=main&style=flat&color=b266e6&label=checks)](https://github.com/phranck/PlayableDirectory/actions/workflows/checks.yml)
+[![Pull request checks](https://img.shields.io/github/actions/workflow/status/phranck/PlayableDirectory/checks.yml?event=pull_request&style=flat&color=b266e6&label=PR%20checks)](https://github.com/phranck/PlayableDirectory/actions/workflows/checks.yml?query=event%3Apull_request)
 [![Weekly run](https://img.shields.io/github/actions/workflow/status/phranck/PlayableDirectory/directory.yml?branch=main&style=flat&color=6986ff&label=weekly%20run)](https://github.com/phranck/PlayableDirectory/actions/workflows/directory.yml)
 [![Podcasts](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fphranck%2FPlayableDirectory%2Fmain%2Fdirectory.json&query=%24.podcasts&style=flat&color=15c0ea&label=podcasts)](https://github.com/phranck/PlayableDirectory/blob/main/directory.json)
 [![Last commit](https://img.shields.io/github/last-commit/phranck/PlayableDirectory?style=flat&color=00dfc0&label=last%20commit)](https://github.com/phranck/PlayableDirectory/commits/main)
@@ -56,7 +56,7 @@ python3 -m unittest
 | [Directory](.github/workflows/directory.yml) | Every Monday morning, or by hand | Builds the directory, publishes it in CloudKit Development and commits `directory.json` |
 | [Production](.github/workflows/production.yml) | By hand | Publishes the files that are in Development in Production, where the released app reads them |
 | [Trial](.github/workflows/trial.yml) | By hand | Builds the directory and publishes nothing |
-| [Checks](.github/workflows/checks.yml) | With every pull request | Runs the tests and checks the workflows |
+| [Checks](.github/workflows/checks.yml) | With every pull request, or by hand | Runs the tests and checks the workflows |
 
 If the number of podcasts really has changed by more than 10 %, start **Directory** by hand with `accept-changes`.
 
