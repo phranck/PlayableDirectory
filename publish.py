@@ -19,17 +19,22 @@ import os
 import pathlib
 import re
 import subprocess
-import sys
 import tempfile
 import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from http import HTTPStatus
 
+#: Only this CloudKit endpoint receives signed requests.
 HOST = 'https://api.apple-cloudkit.com'
+#: Both environments use the app's container.
 CONTAINER = 'iCloud.work.layered.playable'
+#: The schema in `Directory.ckdb` stores both parts and the index under this type.
 RECORD_TYPE = 'Directory'
+#: The asset field holds the exact bytes that devices download.
 FIELD = 'data'
+#: Only this record has a fixed name. Replacing it switches the active directory.
 INDEX = 'index'
 #: Who may create records. Directory.ckdb defines the role, and the CloudKit Console gives it to the user of the key.
 ROLE = 'DirectoryPublisher'
@@ -43,25 +48,20 @@ GRACE = 24 * 3600
 WAITS = (2, 10, 30, 60)
 #: Answers after which the same request can succeed later.
 PASSING = (429, 500, 502, 503, 504)
-#: How much of an answer a message repeats.
-REPLY_LIMIT = 500
-#: How much of an answer is read for that. A checksum that is cut off here is far behind what the message repeats.
-REPLY_READ = 10_000
-#: A checksum in a message, also as the beginning of the name of a part.
-CHECKSUM = re.compile('[0-9a-f]{64}')
+#: Both GitHub identifiers are positive decimal numbers. No file data enters the publication ID.
+PUBLICATION = re.compile(r'[1-9][0-9]*-[1-9][0-9]*')
 
 
 class PublishError(Exception):
-    """The directory could not be published or read. What devices load is still complete."""
-
-    def __init__(self, message):
-        """Takes the message and leaves out every checksum in it."""
-        super().__init__(without_checksums(message))
+    """A public diagnostic. Only fixed messages and standard HTTP status numbers may appear here."""
 
 
-def without_checksums(text):
-    """Returns the text with a word in the place of every checksum."""
-    return CHECKSUM.sub('<checksum>', text)
+def check_record(record):
+    """Reject a failed CloudKit record without repeating its name, reason or an unknown code."""
+    if record.get('serverErrorCode') == 'ACCESS_DENIED':
+        raise PublishError(f'ACCESS_DENIED. Check the {ROLE} role')
+    if 'serverErrorCode' in record:
+        raise PublishError('CloudKit record request failed')
 
 
 def answer(request, waits=WAITS):
@@ -74,13 +74,16 @@ def answer(request, waits=WAITS):
             with urllib.request.urlopen(request(), timeout=120) as response:
                 return response.read()
         except urllib.error.HTTPError as error:
-            reply = without_checksums(error.read(REPLY_READ).decode('utf-8', 'replace'))[:REPLY_LIMIT]
-            problem, is_passing = f'{error.code} {reply}', error.code in PASSING
-        except (OSError, http.client.HTTPException) as error:
-            problem, is_passing = str(error) or type(error).__name__, True
+            error.close()
+            # Only a recognized status number can leave the request. Bodies may contain signed URLs.
+            problem = 'CloudKit HTTP error'
+            if isinstance(error.code, int) and error.code in HTTPStatus:
+                problem = f'CloudKit HTTP {HTTPStatus(error.code).value}'
+            is_passing = error.code in PASSING
+        except (OSError, http.client.HTTPException):
+            problem, is_passing = 'CloudKit connection failed', True
         if not is_passing or wait is None:
-            # The address of an upload is a secret for some minutes, so it is not told.
-            raise PublishError(f'CloudKit answered: {problem}')
+            raise PublishError(problem)
         time.sleep(wait)
 
 
@@ -125,9 +128,8 @@ class Cloud:
         for start in range(0, len(names), BATCH):
             result = self.ask('records/lookup', {'records': [{'recordName': name} for name in names[start:start + BATCH]]})
             for record in result['records']:
-                if record.get('serverErrorCode') not in (None, 'NOT_FOUND'):
-                    raise PublishError(f"{record.get('recordName')}: {record['serverErrorCode']}")
-                if 'serverErrorCode' not in record:
+                if record.get('serverErrorCode') != 'NOT_FOUND':
+                    check_record(record)
                     found[record['recordName']] = record
         return found
 
@@ -136,7 +138,9 @@ class Cloud:
         body = {'query': {'recordType': RECORD_TYPE}, 'desiredKeys': [], 'resultsLimit': BATCH}
         while True:
             result = self.ask('records/query', body)
-            yield from result['records']
+            for record in result['records']:
+                check_record(record)
+                yield record
             if not result.get('continuationMarker'):
                 return
             body['continuationMarker'] = result['continuationMarker']
@@ -146,21 +150,10 @@ class Cloud:
         for start in range(0, len(operations), BATCH):
             result = self.ask('records/modify', {'operations': operations[start:start + BATCH]})
             for record in result['records']:
-                if 'serverErrorCode' in record:
-                    raise PublishError(f"{record.get('recordName')}: {record['serverErrorCode']} {record.get('reason', '')}")
+                check_record(record)
 
     def save(self, name, data):
-        """Writes a record, also in the place of one that is there. Raises PublishError with the likely cause where that is denied."""
-        try:
-            self.upload(name, data)
-        except PublishError as error:
-            if 'ACCESS_DENIED' not in str(error):
-                raise
-            raise PublishError(f'{error}. Most likely the user of this key, {self.user()}, does not have the role {ROLE} '
-                               'in this environment. The CloudKit Console gives it, in the record of that user') from error
-
-    def upload(self, name, data):
-        """Loads the content up and makes the record that has it."""
+        """Upload `data` and replace the record named by `name` with its asset. A lost reply leaves the result uncertain."""
         token = {'recordName': name, 'recordType': RECORD_TYPE, 'fieldName': FIELD}
         address = self.ask('assets/upload', {'tokens': [token]})['tokens'][0]['url']
         asset = json.loads(answer(lambda: urllib.request.Request(web(address), data=data, headers={'Content-Type': 'application/octet-stream'})))
@@ -208,7 +201,7 @@ def current(cloud, user):
     if not record:
         return None, 0
     if creator(record) != user:
-        raise PublishError(f'The index belongs to {creator(record)} and not to this key')
+        raise PublishError('The index belongs to somebody else')
     # Without a time the index counts as new, so nothing is removed too early.
     return cloud.content(record), record.get('modified', {}).get('timestamp', time.time() * 1000) / 1000
 
@@ -221,25 +214,81 @@ def creator(record):
 def missing(cloud, user, sizes):
     """Returns which of the parts are not there in full. `sizes` has the number of bytes for each name."""
     found = cloud.records(sorted(sizes))
-    foreign = [name for name, record in found.items() if creator(record) != user]
-    if foreign:
-        raise PublishError(f'{len(foreign)} parts belong to somebody else')
+    if any(creator(record) != user for record in found.values()):
+        raise PublishError('Some parts belong to somebody else')
     return {name for name, size in sizes.items()
             if name not in found or found[name].get('fields', {}).get(FIELD, {}).get('value', {}).get('size') != size}
 
 
-def verify(data, name, size, checksum):
-    """Raises PublishError where a file is not the one in the index."""
+def verify(data, size, checksum):
+    """Reject file bytes whose length or digest differs from the index. Keep all three values private."""
     if len(data) != size or hashlib.sha256(data).hexdigest() != checksum:
-        raise PublishError(f'{name} is not the file that the index describes')
+        raise PublishError('A file differs from the index')
 
 
-def publish(cloud, folder):
-    """Uploads the catalogs of a folder and removes those that no device needs any more."""
+def activate(cloud, user, before, content):
+    """Replace the index and verify its bytes with the same CloudKit user.
+
+    A lost reply can follow a successful write. Only a readback matching `content` allows cleanup.
+    A match with `before` confirms the old state. Any other result leaves the active index unknown.
+    """
+    try:
+        cloud.save(INDEX, content)
+    except Exception:
+        # Even a failed request can have reached the server. Check before reporting its outcome.
+        print('The index write returned an error. Checking the active index.')
+    try:
+        active, _ = current(cloud, user)
+    except Exception:
+        raise PublishError('The active index is unknown') from None
+    if active == content:
+        print('The new index is in use')
+        return
+    if active == before:
+        raise PublishError('The previous index is still in use' if before else 'No index is in use')
+    raise PublishError('The active index is unknown')
+
+
+def publication(index, environment):
+    """Prepare a Development index or verify a Production promotion before any CloudKit write.
+
+    Development uses the GitHub run and attempt to identify a build independently of its content.
+    Write only public counts and publication details to the step output. Production must match both
+    reviewed fields and keeps the original index bytes. Reject legacy indexes for promotion only.
+    """
+    if environment == 'production':
+        # The operator supplies both values from the reviewed summary.
+        wanted = os.environ.get('EXPECTED_PUBLICATION', '')
+        if (not PUBLICATION.fullmatch(wanted) or index.get('publication') != wanted
+                or not index.get('date') or index['date'] != os.environ.get('EXPECTED_DATABASE')):
+            raise PublishError('Development does not match the reviewed publication')
+        return
+    # A rerun of the same workflow keeps the run ID but increments its attempt.
+    identifier = f"{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
+    if not PUBLICATION.fullmatch(identifier):
+        raise PublishError('Invalid workflow run or attempt')
+    index['publication'] = identifier
+    # Only the public fields belong in the repository. No catalog metadata passes through wholesale.
+    counts = {entry['language']: entry['count'] for entry in index['catalogs']}
+    summary = {'database': index['date'], 'publication': identifier, 'podcasts': sum(counts.values()), 'languages': counts}
+    with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+        print('summary=' + json.dumps(summary), file=output)
+
+
+def publish(cloud, folder, environment=None):
+    """Upload a complete folder to CloudKit and retire obsolete parts after verification.
+
+    The workflow supplies `development` to stamp its index or `production` to verify it.
+    Without an environment, use the exact bytes in the folder.
+    """
     content = (folder / 'index.json').read_bytes()
     index = json.loads(content)
+    if environment:
+        publication(index, environment)
+        if environment == 'development':
+            content = (json.dumps(index, indent=1) + '\n').encode()
     for name, size, checksum in files(index):
-        verify((folder / name).read_bytes(), name, size, checksum)
+        verify((folder / name).read_bytes(), size, checksum)
     user = cloud.user()
     before, written = current(cloud, user)
 
@@ -260,19 +309,21 @@ def publish(cloud, folder):
         return
     # What an index replaced can leave once that is a day ago, which is when the next one was written.
     is_settled = time.time() - written >= GRACE
-    cloud.save(INDEX, content)
+    # Resolve both sets before the switch. Malformed input cannot fail halfway through cleanup.
+    needed = {INDEX} | names(index) | names(json.loads(before) if before else {})
+    activate(cloud, user, before, content)
     if not is_settled:
         print('The index before was in use for less than a day, so nothing is removed')
         return
-    needed = {INDEX} | names(index) | names(json.loads(before) if before else {})
-    records = list(cloud.all_records())
-    # Only who made a record can remove it.
-    strangers = sum(creator(record) != user for record in records)
-    if strangers:
-        print(f'Warning: {strangers} records are not from this key')
-    old = [record['recordName'] for record in records if creator(record) == user and record['recordName'] not in needed]
-    cloud.modify([{'operationType': 'forceDelete', 'record': {'recordName': name}} for name in old])
-    print('The new index is in use, and the old parts are removed')
+    try:
+        # Only the creator may remove a record. Leave foreign records untouched.
+        records = list(cloud.all_records())
+        if any(creator(record) != user for record in records):
+            print('Warning: Some records are not from this key')
+        old = [record['recordName'] for record in records if creator(record) == user and record['recordName'] not in needed]
+        cloud.modify([{'operationType': 'forceDelete', 'record': {'recordName': name}} for name in old])
+    except Exception:
+        print('::warning::Old part cleanup failed. The new index is in use.')
 
 
 def fetch(cloud, folder):
@@ -287,7 +338,7 @@ def fetch(cloud, folder):
     found = cloud.records(sorted(names(index)))
     for name, size, checksum in files(index):
         data = b''.join(cloud.content(found[part]) for part, _, _ in parts(size, checksum) if part in found)
-        verify(data, name, size, checksum)
+        verify(data, size, checksum)
         (folder / name).write_bytes(data)
     # The index comes last, so a folder with one is complete.
     (folder / 'index.json').write_bytes(content)
@@ -305,10 +356,10 @@ def main():
     key_id, key = os.environ.get('CLOUDKIT_KEY_ID'), os.environ.get('CLOUDKIT_KEY')
     if not key_id or not key:
         parser.error('CLOUDKIT_KEY_ID and CLOUDKIT_KEY are needed')
-    cloud = Cloud(options.environment, key_id, key)
     try:
+        cloud = Cloud(options.environment, key_id, key)
         if options.folder:
-            publish(cloud, options.folder)
+            publish(cloud, options.folder, options.environment)
         elif options.fetch:
             options.fetch.mkdir()
             fetch(cloud, options.fetch)
@@ -317,7 +368,10 @@ def main():
         else:
             print('Nothing is published yet')
     except PublishError as error:
-        sys.exit(f'The directory before stays in use: {error}')
+        raise SystemExit(str(error)) from None
+    except Exception:
+        # Parsing, file and library errors may carry private data in both the text and the traceback.
+        raise SystemExit('Directory operation failed') from None
 
 
 if __name__ == '__main__':

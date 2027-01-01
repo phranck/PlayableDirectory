@@ -10,6 +10,10 @@ on:
         description: The date `database` in directory.json, of the directory you tried
         type: string
         required: true
+      publication:
+        description: The publication from the same reviewed directory.json, including the attempt
+        type: string
+        required: true
 permissions: {}
 concurrency:
   # directory.yml has the same group.
@@ -46,15 +50,11 @@ jobs:
           CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY_ID }}
           CLOUDKIT_KEY: ${{ secrets.CLOUDKIT_DEVELOPMENT_KEY }}
         run: python3 publish.py development --fetch "$RUNNER_TEMP/directory"
-      # The weekly run may have replaced it since somebody tried it.
-      - name: Check its date
+      # Validate the exact fetched index before opening a connection to Production.
+      - name: Verify the reviewed publication and publish it
         env:
-          WANTED: ${{ inputs.database }}
-        run: |
-          found=$(jq -r .date "$RUNNER_TEMP/directory/index.json")
-          [[ $found == "$WANTED" ]] || { echo "::error::Development has the directory of $found now. Try that one first."; exit 1; }
-      - name: Publish it
-        env:
+          EXPECTED_DATABASE: ${{ inputs.database }}
+          EXPECTED_PUBLICATION: ${{ inputs.publication }}
           CLOUDKIT_KEY_ID: ${{ secrets.CLOUDKIT_PRODUCTION_KEY_ID }}
           CLOUDKIT_KEY: ${{ secrets.CLOUDKIT_PRODUCTION_KEY }}
         run: python3 publish.py production "$RUNNER_TEMP/directory"

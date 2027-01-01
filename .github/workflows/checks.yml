@@ -1,8 +1,6 @@
 # Tests every change. It has no secret, so it may run for everybody's pull request.
 name: Checks
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
